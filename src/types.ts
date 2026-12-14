@@ -1,6 +1,13 @@
 export type ActiveView = 'home' | 'tool' | 'directory' | 'validation';
 
-export type BuiltInToolId = 'gpa' | 'ics' | 'pdf' | 'paper' | 'mindmap';
+export type BuiltInToolId =
+  | 'gpa'
+  | 'ics'
+  | 'pdf'
+  | 'paper'
+  | 'mindmap'
+  | 'yanyuan-shilu'
+  | 'pku-baoyan';
 
 export type GuideToolId =
   | 'pku-art'

@@ -7,6 +7,7 @@ import {
   Clock,
   FileText,
   FolderDown,
+  GraduationCap,
   Highlighter,
   Languages,
   MonitorCheck,
@@ -16,6 +17,7 @@ import {
   Sparkles,
   Star,
   TrendingUp,
+  Utensils,
   Wrench,
 } from 'lucide-react';
 import type { ToolItem } from '../types';
@@ -50,6 +52,10 @@ export function ToolIcon({
       return <Highlighter className={className} />;
     case 'Languages':
       return <Languages className={className} />;
+    case 'Utensils':
+      return <Utensils className={className} />;
+    case 'GraduationCap':
+      return <GraduationCap className={className} />;
     default:
       return <Wrench className={className} />;
   }

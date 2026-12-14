@@ -13,7 +13,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { ALL_25_TOOLS } from '../data/toolsCatalog';
+import { ALL_25_TOOLS, FEATURED_TOOLS } from '../data/toolsCatalog';
 import type {
   BuiltInToolId,
   DirectoryToolItem,
@@ -29,7 +29,15 @@ export interface DirectoryViewProps {
   onOpenGuide: (id: GuideToolId) => void;
 }
 
-const BUILTIN_IDS = new Set<string>(['gpa', 'ics', 'pdf', 'paper', 'mindmap']);
+const BUILTIN_IDS = new Set<string>([
+  'gpa',
+  'ics',
+  'pdf',
+  'paper',
+  'mindmap',
+  'yanyuan-shilu',
+  'pku-baoyan',
+]);
 
 function isBuiltInToolId(id: string | undefined): id is BuiltInToolId {
   return typeof id === 'string' && BUILTIN_IDS.has(id);
@@ -158,13 +166,13 @@ export function DirectoryView({
           className="inline-flex items-center gap-1.5 rounded-lg text-xs font-semibold text-ink-secondary transition-colors hover:text-pku"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          返回首页精选 (11)
+          返回首页精选 ({FEATURED_TOOLS.length})
         </button>
 
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              全部 25 款实测开源工具库
+              全部 {ALL_25_TOOLS.length} 款实测开源工具库
             </h1>
             <p className="mt-1.5 text-sm text-ink-secondary">
               全部仓库均于{' '}
@@ -190,7 +198,7 @@ export function DirectoryView({
           <span className="flex items-center gap-2 text-sm font-bold text-pku">
             <Lightbulb className="h-4 w-4 shrink-0" />
             <span>
-              产品思考：为什么首页只放 11 款，而不是把 25 款全堆上去？
+              产品思考：为什么首页只放 {FEATURED_TOOLS.length} 款，而不是把 {ALL_25_TOOLS.length} 款全堆上去？
             </span>
           </span>
           {isProductNoteOpen ? (
@@ -208,7 +216,7 @@ export function DirectoryView({
                   1. 降低非 CS 同学的认知负荷
                 </p>
                 <p className="mt-1.5 m-0">
-                  把 25 个仓库一股脑铺满首页会退化成传统书签黄页。首页聚焦「5 款打开即用 + 6 款避坑引导」，让文社经管同学 5 秒内就能分辨能直接点什么、需要装什么。
+                  把 {ALL_25_TOOLS.length} 个仓库一股脑铺满首页会退化成传统书签黄页。首页聚焦「7 款打开即用（含同学共创）+ 6 款避坑引导」，让文社经管同学 5 秒内就能分辨能直接点什么、需要装什么。
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-paper p-3.5">
@@ -224,7 +232,7 @@ export function DirectoryView({
                   3. 让两轮用户验证更有统计区分度
                 </p>
                 <p className="mt-1.5 m-0">
-                  校园早期内测样本量有限，流量聚焦在 11 张核心卡片上，才能跑出有统计意义的点击率、完成率与外链转化率，用于《创业思维》两轮迭代决策；其余 14 款宝藏则完整沉淀在此库供按需探索。
+                  校园早期内测样本量有限，流量聚焦在 {FEATURED_TOOLS.length} 张核心卡片上，才能跑出有统计意义的点击率、完成率与外链转化率，用于《创业思维》两轮迭代决策；其余 14 款宝藏则完整沉淀在此库供按需探索。
                 </p>
               </div>
             </div>

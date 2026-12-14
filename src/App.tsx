@@ -22,6 +22,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { DirectoryView } from './components/DirectoryView';
+import { EmbeddedToolFrame } from './components/EmbeddedToolFrame';
 import { FakeDoorSection } from './components/FakeDoorSection';
 import { Footer } from './components/Footer';
 import { GuideModal } from './components/GuideModal';
@@ -86,6 +87,8 @@ const BUILTIN_TOOL_IDS: readonly BuiltInToolId[] = [
   'pdf',
   'paper',
   'mindmap',
+  'yanyuan-shilu',
+  'pku-baoyan',
 ];
 
 function isBuiltInId(value: string): value is BuiltInToolId {
@@ -219,7 +222,7 @@ export default function App() {
     if (route.view === 'home') {
       trackEvent('page_view', 'home', '未名工具箱首页');
     } else if (route.view === 'directory') {
-      trackEvent('page_view', 'directory', '全部 25 款开源工具库');
+      trackEvent('page_view', 'directory', `全部 ${ALL_25_TOOLS.length} 款开源工具库`);
     } else if (route.view === 'tool') {
       const meta = FEATURED_TOOLS_BY_ID[route.toolId];
       trackEvent('tool_open', route.toolId, meta?.name ?? route.toolId);
@@ -364,6 +367,11 @@ export default function App() {
         return <PaperRescueTool {...toolProps} />;
       case 'mindmap':
         return <MindmapTool {...toolProps} />;
+      case 'yanyuan-shilu':
+      case 'pku-baoyan': {
+        const meta = FEATURED_TOOLS_BY_ID[toolId];
+        return meta ? <EmbeddedToolFrame tool={meta} /> : null;
+      }
     }
   };
 
@@ -398,10 +406,10 @@ export default function App() {
             {totalMatched === 0 ? (
               <div className="pku-surface rounded-2xl p-10 text-center">
                 <p className="font-serif text-lg font-bold text-ink">
-                  首页 11 款精选工具里暂未匹配到「{searchQuery}」
+                  首页 {FEATURED_TOOLS.length} 款精选工具里暂未匹配到「{searchQuery}」
                 </p>
                 <p className="mt-1.5 text-xs text-ink-secondary">
-                  你可以重置筛选，或者去完整 25 款实测开源库里继续淘一淘。
+                  你可以重置筛选，或者去完整 {ALL_25_TOOLS.length} 款实测开源库里继续淘一淘。
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                   <button
@@ -419,7 +427,7 @@ export default function App() {
                     onClick={navigateDirectory}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-paper px-4 py-2 text-xs font-semibold text-ink hover:border-pku-border hover:text-pku"
                   >
-                    探索全部 25 款开源工具库
+                    探索全部 {ALL_25_TOOLS.length} 款开源工具库
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -437,7 +445,7 @@ export default function App() {
                             第一区 · A类 网页即点即用
                           </span>
                           <span className="text-xs text-ink-muted">
-                            显示 {filteredBuiltIn.length} / 5 款内置工具
+                            显示 {filteredBuiltIn.length} / {builtInAll.length} 款即用工具
                           </span>
                         </div>
                         <h2
@@ -448,7 +456,7 @@ export default function App() {
                         </h2>
                       </div>
                       <p className="m-0 text-xs text-ink-muted">
-                        点击卡片直接进入本站内置工作台，断网也能正常处理
+                        点击卡片直接在本站打开使用，含 5 款自研本地工具 + 2 款北大同学共创工具
                       </p>
                     </div>
 
@@ -524,7 +532,7 @@ export default function App() {
                       款实测开源工具库
                     </h2>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                      还收录了北大论文 Typst / Beamer 模板、Umi-OCR 离线识字、Zotero 中文国标样式、RAWGraphs 零代码科研画图、图小小本地压缩等 14 款实测好物，并附「为什么首页只放 11 款」的产品取舍说明。
+                      还收录了北大论文 Typst / Beamer 模板、Umi-OCR 离线识字、Zotero 中文国标样式、RAWGraphs 零代码科研画图、图小小本地压缩等 14 款实测好物，并附「为什么首页不把全部工具堆上去」的产品取舍说明。
                     </p>
                   </div>
 
@@ -534,7 +542,7 @@ export default function App() {
                     className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-pku px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-pku-hover"
                   >
                     <Compass className="h-4 w-4" />
-                    <span>探索完整 25 款实测开源工具库 →</span>
+                    <span>探索完整 {ALL_25_TOOLS.length} 款实测开源工具库 →</span>
                   </button>
                 </div>
               </div>

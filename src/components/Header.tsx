@@ -1,4 +1,5 @@
 import { BarChart3, Compass, Layers } from 'lucide-react';
+import { ALL_25_TOOLS, FEATURED_TOOLS } from '../data/toolsCatalog';
 
 export interface HeaderProps {
   activeView: 'home' | 'tool' | 'directory';
@@ -74,7 +75,7 @@ export function Header({
                   : 'bg-paper-subtle text-ink-muted'
               }`}
             >
-              11
+              {FEATURED_TOOLS.length}
             </span>
           </button>
 
@@ -98,7 +99,7 @@ export function Header({
                   : 'bg-paper-subtle text-ink-muted'
               }`}
             >
-              25
+              {ALL_25_TOOLS.length}
             </span>
           </button>
 
