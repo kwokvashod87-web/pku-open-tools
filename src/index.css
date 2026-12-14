@@ -2,6 +2,14 @@
 @import "./home.css";
 @import "./panels.css";
 
+/* Local display subset for the masthead and fixed headings. */
+@font-face {
+  font-family: "Weiming Display";
+  src: url("./weiming-display.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
   /* PKU Editorial Color Palette */
   --color-paper: #FAF9F6;
@@ -11,7 +19,7 @@
   --color-border-strong: #D4D0C8;
 
   --color-ink: #18181B;
-  --color-ink-secondary: #515150;
+  --color-ink-secondary: #535450;
   --color-ink-muted: #6E6D69;
 
   /* PKU Crimson Accent */
@@ -40,11 +48,12 @@
   --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 
   /* Shadows */
-  --shadow-card: 0 2px 5px rgb(53 42 22 / 2%);
+  --shadow-card: 0 1px 2px rgb(53 42 22 / 3%), 0 4px 12px rgb(53 42 22 / 2%);
   --shadow-card-hover: 0 6px 18px rgb(53 42 22 / 6%);
 }
 
 :root {
+  --heading: "Weiming Display", var(--font-serif);
   --panel-padding: clamp(16px, 2vw, 24px);
   --panel-radius: 16px;
   --ease: cubic-bezier(.2, .65, .25, 1);

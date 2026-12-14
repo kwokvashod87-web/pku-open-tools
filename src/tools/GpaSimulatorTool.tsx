@@ -1,3 +1,4 @@
+import { WorkTitle } from '../components/WorkTitle';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -376,16 +377,12 @@ export function GpaSimulatorTool({ onNavigateTool }: BuiltInToolProps) {
       {/* Header Banner */}
       <section className="pku-surface work-heading">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="pku-badge-a inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
-                <Calculator className="h-3.5 w-3.5" />
-                A 类即用 · 纯本地计算 · 0 登录
-              </span>
-            </div>
-            <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              北大绩点计算与出分模拟器
-            </h1>
+          <div className="space-y-3">
+            <WorkTitle
+              id="gpa"
+              title="北大绩点计算与出分模拟器"
+              note="本地计算 · 无需登录"
+            />
             <p className="max-w-2xl text-sm text-ink-secondary">
               严格遵循北京大学官方二次方公式{' '}
               <code className="rounded bg-paper-subtle px-1.5 py-0.5 font-mono text-xs text-pku">

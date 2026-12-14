@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Transformer } from 'markmap-lib';
 import { Markmap, deriveOptions, globalCSS } from 'markmap-view';
+import { WorkTitle } from '../components/WorkTitle';
 import { trackEvent } from '../utils/analytics';
 import { triggerBlobDownload } from './study/pdfHelpers';
 
@@ -523,19 +524,12 @@ export function MindmapTool() {
     <div className="space-y-6">
       {/* Header & PKU Review Presets */}
       <div className="pku-surface work-heading">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium pku-badge-a">
-              <Network className="h-3.5 w-3.5" />
-              A 类 · 浏览器即点即用
-            </span>
-            <span className="rounded-full border border-border bg-paper px-3 py-1 text-xs text-ink-secondary">
-              不限节点数量 · 无水印免费导出 SVG / 2x 高清 PNG · 笔记全程留在本地
-            </span>
-          </div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            AI 复习大纲秒变思维导图
-          </h1>
+        <div className="space-y-3">
+          <WorkTitle
+            id="mindmap"
+            title="AI 复习大纲秒变思维导图"
+            note="不限节点数量 · 无水印导出 SVG 和 2× PNG · 笔记仅在本机处理"
+          />
           <p className="max-w-2xl text-sm text-ink-secondary">
             把 ChatGPT / DeepSeek / 课堂笔记整理的 Markdown 标题与列表直接粘贴到左侧，右侧实时生成可点击折叠、可缩放、可存图的复习导图。
           </p>

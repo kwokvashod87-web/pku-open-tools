@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUp,
   BookMarked,
-  BookOpenCheck,
   Check,
   CheckCircle2,
   ClipboardCopy,
@@ -18,6 +17,7 @@ import {
   Trash2,
   Wand2,
 } from 'lucide-react';
+import { WorkTitle } from '../components/WorkTitle';
 import { trackEvent } from '../utils/analytics';
 import {
   CITATION_STYLE_LABELS,
@@ -321,19 +321,12 @@ export function PaperRescueTool() {
     <div className="space-y-6">
       {/* Header */}
       <div className="pku-surface work-heading">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium pku-badge-a">
-              <BookOpenCheck className="h-3.5 w-3.5" />
-              A 类 · 浏览器即点即用
-            </span>
-            <span className="rounded-full border border-border bg-paper px-3 py-1 text-xs text-ink-secondary">
-              排版纠错与字数统计 100% 本地离线完成 · DOI 查询直连 Crossref 开放接口
-            </span>
-          </div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            论文交稿急救台
-          </h1>
+        <div className="space-y-3">
+          <WorkTitle
+            id="paper"
+            title="论文交稿急救台"
+            note="排版纠错与字数统计在本地完成 · DOI 查询直连 Crossref"
+          />
           <p className="max-w-2xl text-sm text-ink-secondary">
             专为期末课程论文交稿前 10 分钟设计：一键出 GB/T 7714-2015 国标参考文献，顺手过一遍中英混排空格、标点纠错与精准字数统计。
           </p>

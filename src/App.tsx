@@ -399,7 +399,7 @@ export default function App() {
             }}
           />
 
-          <main className="page-width flex-1 pt-8 sm:pt-10">
+          <main className="page-width flex-1 pt-7 sm:pt-9">
             {totalMatched === 0 ? (
               <div className="pku-surface rounded-2xl p-10 text-center">
                 <p className="font-serif text-lg font-bold text-ink">
@@ -437,7 +437,7 @@ export default function App() {
                       <span aria-hidden="true">01</span>
                       <h2 id="zone-builtin-heading">即点即用</h2>
                       <small>{filteredBuiltIn.length} 款</small>
-                      <p>无需安装，直接在浏览器中使用</p>
+                      <p>无需安装，浏览器内直接使用</p>
                     </div>
                     <div className="instant-grid">
                       {filteredBuiltIn.map(tool => (

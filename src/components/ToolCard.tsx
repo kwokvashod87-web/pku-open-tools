@@ -1,6 +1,6 @@
 import {
   ArrowRight,
-  BookOpen,
+  Bookmark,
   BookOpenCheck,
   Calculator,
   CalendarDays,
@@ -19,6 +19,7 @@ import {
   Utensils,
   Wrench,
 } from 'lucide-react';
+import { DeskIcon } from './DeskIcon';
 import type { ToolItem } from '../types';
 
 export function ToolIcon({
@@ -76,9 +77,9 @@ export function ToolCard({ tool, clickCount, guideNumber, onOpen }: ToolCardProp
   return (
     <article className={isBuiltIn ? 'tool-card' : 'tool-card guide-card'}>
       <div className="card-top">
-        <span className="tool-symbol">
-          {isBuiltIn ? <ToolIcon name={tool.iconName} /> : (
-            <><BookOpen size={16} />指南 {String(guideNumber).padStart(2, '0')}</>
+        <span className="tool-symbol" aria-hidden="true">
+          {isBuiltIn ? <DeskIcon id={tool.id} /> : (
+            <><Bookmark size={18} />指南 {String(guideNumber).padStart(2, '0')}</>
           )}
         </span>
         {clickCount > 0 && (
@@ -87,7 +88,7 @@ export function ToolCard({ tool, clickCount, guideNumber, onOpen }: ToolCardProp
         {coCreated ? (
           <span className="collab"><UsersRound size={13} />同学共创</span>
         ) : (
-          <span className={tool.scope === 'pku' ? 'text-pku' : 'text-ink-muted'}>
+          <span className={tool.scope === 'pku' ? 'scope campus' : 'scope'}>
             {tool.hasConfigGenerator ? '附配置生成器' : tool.isDemandProbe ? '需求测温中' : scope}
           </span>
         )}
@@ -108,7 +109,7 @@ export function ToolCard({ tool, clickCount, guideNumber, onOpen }: ToolCardProp
         <span title={`${tool.timeEstimate} · ${tool.privacyNote}`}>
           <Clock />{isBuiltIn && !coCreated ? tool.timeEstimate.split(' · ')[0] : tool.timeEstimate}
         </span>
-        {!coCreated && <span title={tool.repoFullName}>{tool.starsDisplay}</span>}
+        {!coCreated && <span className="stars" title={tool.repoFullName}>{tool.starsDisplay}</span>}
         <span className="card-go">
           {!isBuiltIn && (tool.tier === 'B' ? '直达指南' : '阅读指南')}
           <ArrowRight />

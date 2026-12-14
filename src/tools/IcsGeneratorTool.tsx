@@ -1,3 +1,4 @@
+import { WorkTitle } from '../components/WorkTitle';
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -522,16 +523,12 @@ export function IcsGeneratorTool({ onNavigateTool }: BuiltInToolProps) {
       {/* Header Banner */}
       <section className="pku-surface work-heading">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="pku-badge-a inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
-                <CalendarDays className="h-3.5 w-3.5" />
-                A 类即用 · 燕园 08:00 12 节作息 · 0 账密
-              </span>
-            </div>
-            <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              北大校历课表转 <span className="font-mono">.ics</span>
-            </h1>
+          <div className="space-y-3">
+            <WorkTitle
+              id="ics"
+              title="北大校历课表转 .ics"
+              note="燕园 08:00 起 12 节作息 · 无需登录"
+            />
             <p className="max-w-2xl text-sm text-ink-secondary">
               内置已核验的<strong>北京大学校本部（燕园）12 节作息（08:00–21:30）</strong>与{' '}
               <strong>2026–2027 校历停课/调休规则</strong>（已修正上游{' '}

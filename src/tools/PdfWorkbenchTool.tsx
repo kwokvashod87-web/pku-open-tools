@@ -11,10 +11,8 @@ import {
   FileArchive,
   FileImage,
   FilePlus2,
-  FileText,
   Layers,
   Loader2,
-  Lock,
   RotateCw,
   Scissors,
   Sparkles,
@@ -23,6 +21,7 @@ import {
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { WorkTitle } from '../components/WorkTitle';
 import { trackEvent } from '../utils/analytics';
 import {
   createSamplePdfBytes,
@@ -565,20 +564,12 @@ export function PdfWorkbenchTool() {
       {/* Header & Local Privacy Banner */}
       <div className="pku-surface work-heading">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium pku-badge-a">
-                <FileText className="h-3.5 w-3.5" />
-                A 类 · 浏览器即点即用
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-tier-a-border bg-tier-a-soft px-3 py-1 text-xs font-semibold text-tier-a">
-                <Lock className="h-3.5 w-3.5" />
-                100% 浏览器本地处理，含学号/论文草稿的 PDF 绝不上传任何服务器
-              </span>
-            </div>
-            <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              本地 PDF 轻处理（4 合 1）
-            </h1>
+          <div className="space-y-3">
+            <WorkTitle
+              id="pdf"
+              title="本地 PDF 轻处理（4 合 1）"
+              note="浏览器本地处理 · PDF 文件不上传"
+            />
             <p className="max-w-2xl text-sm text-ink-secondary">
               免费无水印、不限次数，覆盖合并课件、拆分作业页、旋转扫描件和 PDF 转高清图片打包，断网也能直接用。
             </p>

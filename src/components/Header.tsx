@@ -26,8 +26,10 @@ export function Header({
       <div className="page-width masthead-inner">
         <button type="button" className="brand" onClick={onNavigateHome}>
           <span className="seal" aria-hidden="true">未</span>
-          未名工具箱
-          <span className="brand-en">PKU OpenBox</span>
+          <span className="brand-type">
+            未名工具箱
+            <span className="brand-en">PKU OpenBox</span>
+          </span>
         </button>
         <nav aria-label="主导航">
           <button type="button" aria-current={isHomeActive ? 'page' : undefined} onClick={onNavigateHome}>

@@ -156,8 +156,7 @@ export function DirectoryView({
 
   return (
     <main className="page-width directory py-7">
-      {/* Back breadcrumb & Title */}
-      <div>
+      <div className="directory-heading">
         <button
           type="button"
           onClick={onBackHome}
@@ -167,23 +166,19 @@ export function DirectoryView({
           返回首页精选 ({FEATURED_TOOLS.length})
         </button>
 
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              开源工具库
-            </h1>
-            <p className="mt-1.5 text-sm text-ink-secondary">
-              收录 {scopeCounts.pku} 款北大专属与 {scopeCounts.general} 款学生通用工具，仓库核验于 2026-12-14。
-            </p>
-          </div>
-          <span className="shrink-0 text-sm font-medium text-pku">
-            当前显示 {filteredTools.length} / {ALL_25_TOOLS.length} 款
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <h1>开源工具库</h1>
+          <span className="scope campus" role="status">
+            显示 {filteredTools.length} / {ALL_25_TOOLS.length} 款
           </span>
         </div>
+        <p className="mt-2 text-sm text-ink-secondary">
+          收录 {scopeCounts.pku} 款北大专属与 {scopeCounts.general} 款学生通用工具，仓库核验于 2026-12-14。
+        </p>
       </div>
 
       {/* Collapsible Entrepreneurship Product Note */}
-      <div className="mt-4 overflow-hidden rounded-xl bg-pku-soft/70">
+      <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card/60">
         <button
           type="button"
           aria-expanded={isProductNoteOpen}
@@ -358,8 +353,8 @@ export function DirectoryView({
                 {/* Top badges row */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-xs font-bold text-ink-muted">
-                      #{String(tool.rank).padStart(2, '0')}
+                    <span className="catalog-number">
+                      {String(tool.rank).padStart(2, '0')}
                     </span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
@@ -376,12 +371,12 @@ export function DirectoryView({
                       {tool.tierLabel}
                     </span>
                     {tool.v1Role === 'builtin' && (
-                      <span className="rounded-full bg-tier-a px-2 py-0.5 text-[11px] font-semibold text-white">
+                      <span className="text-xs font-medium text-tier-a">
                         本站内置
                       </span>
                     )}
                     {tool.v1Role === 'guide' && (
-                      <span className="rounded-full bg-pku px-2 py-0.5 text-[11px] font-semibold text-white">
+                      <span className="text-xs font-medium text-tier-c">
                         本站指南
                       </span>
                     )}

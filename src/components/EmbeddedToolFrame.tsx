@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
-import { ExternalLink, Loader2, RefreshCw, UsersRound } from 'lucide-react';
+import { ExternalLink, Loader2, RefreshCw } from 'lucide-react';
 import type { ToolItem } from '../types';
 import { trackEvent } from '../utils/analytics';
+import { WorkTitle } from './WorkTitle';
 
 export interface EmbeddedToolFrameProps {
   tool: ToolItem;
@@ -33,15 +34,7 @@ export function EmbeddedToolFrame({ tool }: EmbeddedToolFrameProps) {
     <section className="pku-surface overflow-hidden rounded-2xl">
       <div className="work-heading flex flex-col gap-3 border-b border-border sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="m-0 font-serif text-lg font-bold tracking-tight text-ink sm:text-xl">
-              {tool.name}
-            </h1>
-            <span className="collab text-xs">
-              <UsersRound className="h-3 w-3" />
-              同学共创
-            </span>
-          </div>
+          <WorkTitle id={tool.id} title={tool.name} note="同学共创" collaboration />
           <p className="mt-2 text-sm text-ink-secondary">{tool.tagline}</p>
         </div>
 

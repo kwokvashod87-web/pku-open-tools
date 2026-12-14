@@ -171,13 +171,13 @@ export function FakeDoorSection({
                 {item.subtitle}
               </p>
 
-              <div className="mt-3 mb-4 space-y-1.5 text-[13px] leading-relaxed text-ink-secondary">
-                <p className="m-0">
-                  <strong className="font-semibold text-ink">现状痛点：</strong>
+              <div className="mt-3 mb-4 space-y-2 border-t border-border/75 pt-3 text-[13px] leading-relaxed text-ink-secondary">
+                <p className="vote-copy">
+                  <strong>现状</strong>
                   {item.painPoint}
                 </p>
-                <p className="m-0">
-                  <strong className="font-semibold text-ink">v2 思路：</strong>
+                <p className="vote-copy">
+                  <strong>计划</strong>
                   {item.plannedApproach}
                 </p>
               </div>
