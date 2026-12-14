@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  /* PKU Editorial Color Palette */
+  --color-paper: #FAF9F6;
+  --color-paper-subtle: #F3F1EC;
+  --color-card: #FFFFFF;
+  --color-border: #E7E5E0;
+  --color-border-strong: #D4D0C8;
+
+  --color-ink: #18181B;
+  --color-ink-secondary: #52525B;
+  --color-ink-muted: #71717A;
+
+  /* PKU Crimson Accent */
+  --color-pku: #8B1A1A;
+  --color-pku-hover: #9E1B1B;
+  --color-pku-dark: #6E1313;
+  --color-pku-soft: #FDF2F2;
+  --color-pku-border: #F2D1D1;
+
+  /* Tier Semantics */
+  --color-tier-a: #0F766E;
+  --color-tier-a-soft: #F0FDFA;
+  --color-tier-a-border: #CCFBF1;
+
+  --color-tier-c: #B45309;
+  --color-tier-c-soft: #FFFBEB;
+  --color-tier-c-border: #FDE68A;
+
+  --color-tier-b: #4338CA;
+  --color-tier-b-soft: #EEF2FF;
+  --color-tier-b-border: #C7D2FE;
+
+  /* System Typography (100% offline / zero external font fetches) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 12px rgba(24, 24, 27, 0.03);
+  --shadow-card-hover: 0 4px 14px rgba(24, 24, 27, 0.07), 0 1px 3px rgba(139, 26, 26, 0.06);
+}
+
+:root {
+  --pku-paper: #FAF9F6;
+  --pku-card: #FFFFFF;
+  --pku-border: #E7E5E0;
+  --pku-ink: #18181B;
+  --pku-crimson: #8B1A1A;
+  --pku-crimson-bright: #9E1B1B;
+  --pku-teal: #0F766E;
+  --pku-amber: #B45309;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--pku-paper);
+    color: var(--pku-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--pku-paper);
+    color: var(--pku-ink);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: #F2D1D1;
+    color: #6E1313;
+  }
+}
+
+/* Editorial surfaces & badges */
+.pku-surface {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.pku-surface-hover {
+  transition: transform 160ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.pku-surface-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.pku-badge-a {
+  background-color: var(--color-tier-a-soft);
+  color: var(--color-tier-a);
+  border: 1px solid var(--color-tier-a-border);
+}
+
+.pku-badge-c {
+  background-color: var(--color-tier-c-soft);
+  color: var(--color-tier-c);
+  border: 1px solid var(--color-tier-c-border);
+}
+
+.pku-badge-b {
+  background-color: var(--color-tier-b-soft);
+  color: var(--color-tier-b);
+  border: 1px solid var(--color-tier-b-border);
+}
+
+.pku-editorial-rule {
+  background: linear-gradient(90deg, #8B1A1A 0%, #8B1A1A 48px, #E7E5E0 48px, #E7E5E0 100%);
+  height: 2px;
+}
+
+/* Subtle custom scrollbar for tables / code blocks */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3F1EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D0C8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A29E;
+}
