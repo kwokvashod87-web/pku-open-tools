@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   Calculator,
   CheckCircle2,
@@ -123,7 +122,7 @@ function formatDelta(delta: number): string {
   return `${sign}${delta.toFixed(3)}`;
 }
 
-export function GpaSimulatorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
+export function GpaSimulatorTool({ onNavigateTool }: BuiltInToolProps) {
   const initial = useMemo(() => loadInitialState(), []);
   const [courses, setCourses] = useState<GpaCourse[]>(initial.courses);
   const [options, setOptions] = useState<GpaCalcOptions>(initial.options);
@@ -375,7 +374,7 @@ export function GpaSimulatorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <section className="pku-surface rounded-2xl p-5 sm:p-6">
+      <section className="pku-surface work-heading">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -396,7 +395,7 @@ export function GpaSimulatorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="work-actions flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleLoadSample}
@@ -721,7 +720,7 @@ export function GpaSimulatorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
 
           {/* Multi-Semester Course Groups */}
           {groupedCourses.length === 0 ? (
-            <div className="pku-surface flex flex-col items-center justify-center rounded-2xl px-6 py-12 text-center">
+            <div className="work-empty flex flex-col items-center justify-center">
               <Calculator className="h-10 w-10 text-ink-muted/60" />
               <h3 className="mt-3 font-serif text-lg font-semibold text-ink">
                 还没有录入课程成绩
@@ -1388,16 +1387,6 @@ export function GpaSimulatorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1 font-medium text-ink-muted hover:text-ink"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回首页
-            </button>
-          )}
           {onNavigateTool && (
             <button
               type="button"

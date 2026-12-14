@@ -4,7 +4,6 @@ import JSZip from 'jszip';
 import {
   AlertTriangle,
   ArrowDown,
-  ArrowLeft,
   ArrowUp,
   CheckCircle2,
   Download,
@@ -24,7 +23,6 @@ import {
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import type { BuiltInToolProps } from '../types';
 import { trackEvent } from '../utils/analytics';
 import {
   createSamplePdfBytes,
@@ -102,7 +100,7 @@ function PageCanvasThumbnail({
   );
 }
 
-export function PdfWorkbenchTool({ onBack }: BuiltInToolProps) {
+export function PdfWorkbenchTool() {
   const [activeTab, setActiveTab] = useState<PdfTabId>('merge');
 
   // Shared status feedback
@@ -565,19 +563,9 @@ export function PdfWorkbenchTool({ onBack }: BuiltInToolProps) {
   return (
     <div className="space-y-6">
       {/* Header & Local Privacy Banner */}
-      <div className="pku-surface rounded-2xl p-6 sm:p-7">
+      <div className="pku-surface work-heading">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
-            {onBack && (
-              <button
-                type="button"
-                onClick={onBack}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition hover:text-pku"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                返回未名工具箱首页
-              </button>
-            )}
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium pku-badge-a">
                 <FileText className="h-3.5 w-3.5" />
@@ -585,7 +573,7 @@ export function PdfWorkbenchTool({ onBack }: BuiltInToolProps) {
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-tier-a-border bg-tier-a-soft px-3 py-1 text-xs font-semibold text-tier-a">
                 <Lock className="h-3.5 w-3.5" />
-                🔒 100% 浏览器本地处理，含学号/论文草稿的 PDF 绝不上传任何服务器
+                100% 浏览器本地处理，含学号/论文草稿的 PDF 绝不上传任何服务器
               </span>
             </div>
             <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -613,7 +601,7 @@ export function PdfWorkbenchTool({ onBack }: BuiltInToolProps) {
         <div
           role="tablist"
           aria-label="PDF 处理功能切换"
-          className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+          className="mode-tabs grid grid-cols-2 gap-2.5 sm:grid-cols-4"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -747,7 +735,7 @@ export function PdfWorkbenchTool({ onBack }: BuiltInToolProps) {
           </div>
 
           {mergeFiles.length === 0 ? (
-            <div className="rounded-xl border border-border bg-paper px-5 py-8 text-center text-sm text-ink-muted">
+            <div className="work-empty text-sm text-ink-muted">
               还没有添加 PDF 文件。你可以拖入多份课程讲义，或点击右上角「生成 3 页示例 PDF 立即试玩」。
             </div>
           ) : (

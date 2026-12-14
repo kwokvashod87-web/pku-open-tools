@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./home.css";
+@import "./panels.css";
 
 @theme {
   /* PKU Editorial Color Palette */
@@ -9,28 +11,28 @@
   --color-border-strong: #D4D0C8;
 
   --color-ink: #18181B;
-  --color-ink-secondary: #52525B;
-  --color-ink-muted: #71717A;
+  --color-ink-secondary: #515150;
+  --color-ink-muted: #6E6D69;
 
   /* PKU Crimson Accent */
   --color-pku: #8B1A1A;
   --color-pku-hover: #9E1B1B;
   --color-pku-dark: #6E1313;
-  --color-pku-soft: #FDF2F2;
-  --color-pku-border: #F2D1D1;
+  --color-pku-soft: #FBF1EF;
+  --color-pku-border: #E9CCC6;
 
   /* Tier Semantics */
   --color-tier-a: #0F766E;
-  --color-tier-a-soft: #F0FDFA;
-  --color-tier-a-border: #CCFBF1;
+  --color-tier-a-soft: #EDF6F2;
+  --color-tier-a-border: #CFE5DB;
 
-  --color-tier-c: #B45309;
-  --color-tier-c-soft: #FFFBEB;
-  --color-tier-c-border: #FDE68A;
+  --color-tier-c: #915514;
+  --color-tier-c-soft: #FCF5E7;
+  --color-tier-c-border: #EDDCBB;
 
-  --color-tier-b: #4338CA;
-  --color-tier-b-soft: #EEF2FF;
-  --color-tier-b-border: #C7D2FE;
+  --color-tier-b: #495A66;
+  --color-tier-b-soft: #F1F4F6;
+  --color-tier-b-border: #D9E1E7;
 
   /* System Typography (100% offline / zero external font fetches) */
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Segoe UI", Roboto, sans-serif;
@@ -38,41 +40,54 @@
   --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 
   /* Shadows */
-  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 12px rgba(24, 24, 27, 0.03);
-  --shadow-card-hover: 0 4px 14px rgba(24, 24, 27, 0.07), 0 1px 3px rgba(139, 26, 26, 0.06);
+  --shadow-card: 0 2px 5px rgb(53 42 22 / 2%);
+  --shadow-card-hover: 0 6px 18px rgb(53 42 22 / 6%);
 }
 
 :root {
-  --pku-paper: #FAF9F6;
-  --pku-card: #FFFFFF;
-  --pku-border: #E7E5E0;
-  --pku-ink: #18181B;
-  --pku-crimson: #8B1A1A;
-  --pku-crimson-bright: #9E1B1B;
-  --pku-teal: #0F766E;
-  --pku-amber: #B45309;
+  --panel-padding: clamp(16px, 2vw, 24px);
+  --panel-radius: 16px;
+  --ease: cubic-bezier(.2, .65, .25, 1);
   color-scheme: light;
 }
 
 @layer base {
   html {
-    background-color: var(--pku-paper);
-    color: var(--pku-ink);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    overflow-wrap: anywhere;
   }
 
   body {
     margin: 0;
+    isolation: isolate;
     min-height: 100vh;
-    background-color: var(--pku-paper);
-    color: var(--pku-ink);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     line-height: 1.65;
   }
 
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .033;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23f)' opacity='.9' d='M0 0h140v140H0z'/%3E%3C/svg%3E");
+  }
+
+  button:enabled, [role="button"] { cursor: pointer; }
+  button, a { transition: color .18s, background .18s, border-color .18s, box-shadow .18s, scale .15s; }
+  button:active:enabled { scale: .98; }
+  :focus-visible { outline: 2px solid var(--color-pku); outline-offset: 3px; }
+  input, textarea, select { min-width: 0; max-width: 100%; accent-color: var(--color-pku); }
   ::selection {
     background-color: #F2D1D1;
     color: #6E1313;
@@ -86,15 +101,23 @@
   box-shadow: var(--shadow-card);
 }
 
-.pku-surface-hover {
-  transition: transform 160ms ease, box-shadow 180ms ease, border-color 180ms ease;
+.page-width {
+  width: min(calc(100% - clamp(36px, 8vw, 112px)), 1184px);
+  margin-inline: auto;
 }
 
-.pku-surface-hover:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-card-hover);
+:is(main, dialog, [role="dialog"]) :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="search"]), textarea, select) {
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+  border-radius: 9px;
+  &:focus {
+    outline: none;
+    border-color: var(--color-pku);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgb(139 26 26 / 9%);
+  }
 }
+
+.pku-surface { min-width: 0; }
 
 .pku-badge-a {
   background-color: var(--color-tier-a-soft);
@@ -115,8 +138,8 @@
 }
 
 .pku-editorial-rule {
-  background: linear-gradient(90deg, #8B1A1A 0%, #8B1A1A 48px, #E7E5E0 48px, #E7E5E0 100%);
-  height: 2px;
+  background: var(--color-border);
+  height: 1px;
 }
 
 /* Subtle custom scrollbar for tables / code blocks */
@@ -136,4 +159,12 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #A8A29E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
 }

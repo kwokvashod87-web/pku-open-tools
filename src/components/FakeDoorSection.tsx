@@ -4,7 +4,6 @@ import {
   Check,
   CheckCircle2,
   ExternalLink,
-  Flame,
   MessageSquarePlus,
   Send,
   ThumbsUp,
@@ -89,20 +88,17 @@ export function FakeDoorSection({
   return (
     <section
       id="fake-door-section"
-      className="mt-14 scroll-mt-24 border-t border-border pt-12"
+      className="mt-12 scroll-mt-4"
     >
       {/* Section Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-pku-border bg-pku-soft px-3 py-1 text-xs font-semibold text-pku">
-            <Flame className="h-3.5 w-3.5" />
-            创业小组需求测温 · 伪门实验
-          </span>
-          <h2 className="mt-3 font-serif text-xl font-bold text-ink sm:text-2xl">
-            下一期你想先用上什么？（创业小组需求测温）
-          </h2>
+          <div className="section-heading vote-heading">
+            <span aria-hidden="true">03</span>
+            <h2>下一期，你想先用上什么？</h2>
+          </div>
           <p className="mt-1.5 max-w-2xl text-sm text-ink-secondary">
-            v1 坚持零后端先交付最刚需的 11 个场景；下面 4 个进阶方向需要服务器或深度打包，哪一个票数最高，下一期就优先做哪一个。
+            需求测温 · 以下 {FAKE_DOOR_ITEMS.length} 个功能还在计划中。投票选出你最需要的功能，结果保存在本机。
           </p>
         </div>
 
@@ -151,10 +147,11 @@ export function FakeDoorSection({
           return (
             <div
               key={item.id}
-              className="pku-surface flex flex-col rounded-2xl p-5"
+              className="vote-card pku-surface flex flex-col rounded-2xl p-5"
+              data-voted={voted}
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="rounded-full border border-border bg-paper px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
+                <span className="text-xs font-semibold tracking-wide text-pku">
                   {item.badge}
                 </span>
                 <span className="text-xs font-semibold text-pku">
@@ -167,14 +164,14 @@ export function FakeDoorSection({
                 </span>
               </div>
 
-              <h3 className="mt-3 text-base font-bold text-ink">
+              <h3 className="mt-2 text-lg font-bold text-ink">
                 {item.title}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+              <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                 {item.subtitle}
               </p>
 
-              <div className="mt-3 space-y-1.5 rounded-xl bg-paper px-3.5 py-2.5 text-xs leading-relaxed text-ink-secondary">
+              <div className="mt-3 mb-4 space-y-1.5 text-[13px] leading-relaxed text-ink-secondary">
                 <p className="m-0">
                   <strong className="font-semibold text-ink">现状痛点：</strong>
                   {item.painPoint}
@@ -186,8 +183,8 @@ export function FakeDoorSection({
               </div>
 
               {/* Relative vote bar */}
-              <div className="mt-3.5">
-                <div className="h-2 w-full overflow-hidden rounded-full bg-paper-subtle">
+              <div className="mt-auto">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper-subtle">
                   <div
                     className="h-full rounded-full bg-pku transition-all duration-300"
                     style={{ width: `${barWidth}%` }}
@@ -233,7 +230,7 @@ export function FakeDoorSection({
                   {voted ? (
                     <>
                       <Check className="h-3.5 w-3.5" />
-                      已投票 ✓
+                      已投票
                     </>
                   ) : (
                     <>
@@ -254,7 +251,7 @@ export function FakeDoorSection({
           <div className="flex items-center gap-2">
             <MessageSquarePlus className="h-5 w-5 text-pku" />
             <h3 className="text-base font-bold text-ink">
-              还有更折磨你的校园 / 学习痛点？
+              还有什么想用的工具？
             </h3>
           </div>
           <span className="rounded-full bg-paper-subtle px-2.5 py-0.5 text-xs font-medium text-ink-secondary">
@@ -262,18 +259,18 @@ export function FakeDoorSection({
           </span>
         </div>
         <p className="mt-1 text-xs text-ink-secondary">
-          告诉我们哪个选课、写论文、复习或日常校园流程最让你抓狂，提交后将实时汇总进「创业验证看板」作为小组下轮选题依据。
+          写下你在学习或校园生活中遇到的问题，提交后可在本机验证看板查看。
         </p>
 
         <form
           onSubmit={handleSubmitPainPoint}
-          className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-[180px_180px_1fr_auto]"
+          className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-[200px_180px_minmax(0,1fr)_auto]"
         >
           <input
             type="text"
             value={facultyOrMajor}
             onChange={(e) => setFacultyOrMajor(e.target.value)}
-            placeholder="院系/年级（选填，如 经院大二）"
+            placeholder="院系 / 年级（选填）"
             aria-label="院系或年级（选填）"
             className="rounded-xl border border-border bg-paper px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-pku focus:bg-card focus:outline-none sm:text-sm"
           />
@@ -300,7 +297,7 @@ export function FakeDoorSection({
               setPainContent(e.target.value);
               if (formError) setFormError(null);
             }}
-            placeholder="一句话写下你的痛点或想找的开源工具（至少 4 个字）..."
+            placeholder="描述你的需求（至少 4 个字）"
             aria-label="痛点描述"
             className="rounded-xl border border-border bg-paper px-3.5 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-pku focus:bg-card focus:outline-none sm:text-sm"
           />

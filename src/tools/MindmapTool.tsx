@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowLeft,
   CheckCircle2,
   ChevronsDownUp,
   ChevronsUpDown,
@@ -18,7 +17,6 @@ import {
 } from 'lucide-react';
 import { Transformer } from 'markmap-lib';
 import { Markmap, deriveOptions, globalCSS } from 'markmap-view';
-import type { BuiltInToolProps } from '../types';
 import { trackEvent } from '../utils/analytics';
 import { triggerBlobDownload } from './study/pdfHelpers';
 
@@ -305,7 +303,7 @@ function countMarkdownOutlineStats(md: string): {
   return { headings, bullets, lines: lines.length };
 }
 
-export function MindmapTool({ onBack }: BuiltInToolProps) {
+export function MindmapTool() {
   const [activePresetId, setActivePresetId] = useState<string>(PKU_MINDMAP_PRESETS[0].id);
   const [markdown, setMarkdown] = useState<string>(PKU_MINDMAP_PRESETS[0].markdown);
   const [expandLevel, setExpandLevel] = useState<number>(-1);
@@ -524,18 +522,8 @@ export function MindmapTool({ onBack }: BuiltInToolProps) {
   return (
     <div className="space-y-6">
       {/* Header & PKU Review Presets */}
-      <div className="pku-surface rounded-2xl p-6 sm:p-7">
+      <div className="pku-surface work-heading">
         <div className="space-y-2">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition hover:text-pku"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回未名工具箱首页
-            </button>
-          )}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium pku-badge-a">
               <Network className="h-3.5 w-3.5" />
@@ -561,12 +549,13 @@ export function MindmapTool({ onBack }: BuiltInToolProps) {
             <Sparkles className="h-3.5 w-3.5 text-pku" />
             <span>一键填入北大期末复习大纲预设：</span>
           </div>
-          <div className="grid gap-2.5 sm:grid-cols-3">
+          <div className="mode-tabs grid sm:grid-cols-3">
             {PKU_MINDMAP_PRESETS.map((preset) => {
               const active = activePresetId === preset.id;
               return (
                 <button
                   key={preset.id}
+                  aria-pressed={active}
                   type="button"
                   onClick={() => handleSelectPreset(preset)}
                   className={`flex cursor-pointer flex-col items-start rounded-xl border px-4 py-3 text-left transition ${
@@ -763,10 +752,10 @@ export function MindmapTool({ onBack }: BuiltInToolProps) {
               }}
             />
             {isEmpty && (
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-paper/90 p-6 text-center">
+              <div className="work-empty pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                 <Network className="h-9 w-9 text-border-strong" />
                 <p className="mt-3 text-sm font-semibold text-ink-secondary">
-                  左侧还没有复习大纲内容
+                  还没有复习大纲内容
                 </p>
                 <p className="mt-1 text-xs text-ink-muted">
                   点击上方任意北大课程预设，或粘贴 Markdown 大纲即可实时生成思维导图。

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ExternalLink, Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { ExternalLink, Loader2, RefreshCw, UsersRound } from 'lucide-react';
 import type { ToolItem } from '../types';
 import { trackEvent } from '../utils/analytics';
 
@@ -31,18 +31,18 @@ export function EmbeddedToolFrame({ tool }: EmbeddedToolFrameProps) {
 
   return (
     <section className="pku-surface overflow-hidden rounded-2xl">
-      <div className="flex flex-col gap-3 border-b border-border bg-paper/75 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="work-heading flex flex-col gap-3 border-b border-border sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="m-0 font-serif text-lg font-bold tracking-tight text-ink sm:text-xl">
               {tool.name}
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full border border-pku-border bg-pku-soft px-2.5 py-0.5 text-[11px] font-semibold text-pku">
-              <Sparkles className="h-3 w-3" />
-              北大同学共创 · 纯静态即用
+            <span className="collab text-xs">
+              <UsersRound className="h-3 w-3" />
+              同学共创
             </span>
           </div>
-          <p className="mt-1 m-0 text-xs text-ink-secondary">{tool.tagline}</p>
+          <p className="mt-2 text-sm text-ink-secondary">{tool.tagline}</p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -88,7 +88,7 @@ export function EmbeddedToolFrame({ tool }: EmbeddedToolFrameProps) {
           src={targetUrl}
           title={tool.name}
           onLoad={handleLoad}
-          className="block h-[78vh] min-h-[640px] w-full border-0 bg-white"
+          className="block h-[78dvh] min-h-[480px] sm:min-h-[640px] w-full border-0 bg-white"
           loading="eager"
           referrerPolicy="no-referrer-when-downgrade"
         />

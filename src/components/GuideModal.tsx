@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Modal } from './Modal';
+import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -14,9 +15,7 @@ import {
   Plus,
   RotateCcw,
   ShieldCheck,
-  Star,
   Trash2,
-  X,
 } from 'lucide-react';
 import type {
   BuiltInToolId,
@@ -350,7 +349,7 @@ function ElectiveConfigGenerator() {
             )}
           </button>
         </div>
-        <pre className="m-0 overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-amber-100 sm:text-[13px]">
+        <pre className="m-0 whitespace-pre-wrap p-3.5 font-mono text-xs leading-relaxed text-amber-100 sm:text-[13px]">
           <code>{generated.code}</code>
         </pre>
       </div>
@@ -374,122 +373,85 @@ export function GuideModal({
   onNavigateTool,
   onJumpToFakeDoor,
 }: GuideModalProps) {
-  useEffect(() => {
-    if (!tool) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [tool, onClose]);
-
   if (!tool) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-3 backdrop-blur-xs sm:p-5"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="guide-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
-      }}
-    >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-paper shadow-2xl">
+    <Modal titleId="guide-modal-title" closeLabel="关闭指南窗口" onClose={onClose}>
+      <div className="modal-sheet guide-sheet">
         {/* Sticky modal header */}
-        <div className="flex items-start justify-between gap-4 border-b border-border bg-card px-5 py-4 sm:px-6">
-          <div className="flex min-w-0 items-start gap-3.5">
+        <div className="modal-head">
+          <div className="flex min-w-0 items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tier-c-border bg-tier-c-soft text-tier-c">
               <ToolIcon name={tool.iconName} className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                    tool.scope === 'pku'
-                      ? 'border border-pku-border bg-pku-soft text-pku'
-                      : 'border border-border bg-paper-subtle text-ink-secondary'
-                  }`}
-                >
-                  {tool.scope === 'pku' ? '北大专属' : '大学生通用'}
-                </span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                    tool.tier === 'B' ? 'pku-badge-b' : 'pku-badge-c'
-                  }`}
-                >
-                  {tool.tierLabel}
-                </span>
-                {tool.platforms.map((platform) => (
-                  <span
-                    key={platform}
-                    className="rounded-full border border-border bg-paper px-2 py-0.5 text-[11px] text-ink-muted"
-                  >
-                    {PLATFORM_LABELS[platform]}
-                  </span>
-                ))}
-              </div>
-
               <h2
                 id="guide-modal-title"
-                className="mt-1.5 font-serif text-lg font-bold text-ink sm:text-xl"
+                className="font-serif text-lg font-bold text-ink sm:text-2xl"
               >
                 {tool.name}
               </h2>
-
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
-                <a
-                  href={tool.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('external_click', tool.id, 'GitHub 开源仓库', {
-                      url: tool.githubUrl,
-                    })
-                  }
-                  className="inline-flex items-center gap-1 font-mono text-ink-secondary hover:text-pku hover:underline"
-                >
-                  {tool.repoFullName}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                <span className="inline-flex items-center gap-1 font-medium text-ink-secondary">
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-                  {tool.starsDisplay}
-                </span>
-                <span>最近提交 {tool.lastCommitDate}</span>
-                <span>实测核验 {tool.verifiedDate}</span>
-              </div>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="关闭指南窗口"
-            className="rounded-xl border border-border bg-paper p-2 text-ink-muted transition-colors hover:border-border-strong hover:bg-paper-subtle hover:text-ink"
-          >
-            <X className="h-4 w-4" />
-          </button>
         </div>
 
         {/* Scrollable content */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="modal-scroll space-y-6">
           {/* Pain point + highlights */}
-          <div className="rounded-2xl border border-border bg-card p-4">
-            <p className="m-0 text-sm font-semibold text-ink">
+          <div className="guide-intro">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                  tool.scope === 'pku'
+                    ? 'border border-pku-border bg-pku-soft text-pku'
+                    : 'border border-border bg-paper-subtle text-ink-secondary'
+                }`}
+              >
+                {tool.scope === 'pku' ? '北大专属' : '大学生通用'}
+              </span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                  tool.tier === 'B' ? 'pku-badge-b' : 'pku-badge-c'
+                }`}
+              >
+                {tool.tierLabel}
+              </span>
+              {tool.platforms.map((platform) => (
+                <span
+                  key={platform}
+                  className="rounded-full border border-border bg-paper px-2 py-0.5 text-[11px] text-ink-muted"
+                >
+                  {PLATFORM_LABELS[platform]}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+              <a
+                href={tool.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('external_click', tool.id, 'GitHub 开源仓库', {
+                    url: tool.githubUrl,
+                  })
+                }
+                className="inline-flex items-center gap-1 font-mono text-ink-secondary hover:text-pku hover:underline"
+              >
+                {tool.repoFullName}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <span className="inline-flex items-center gap-1 font-medium text-ink-secondary">
+                {tool.starsDisplay}
+              </span>
+              <span>最近提交 {tool.lastCommitDate}</span>
+              <span>实测核验 {tool.verifiedDate}</span>
+            </div>
+
+            <p className="mt-4 text-base font-semibold text-ink">
               {tool.tagline}
             </p>
-            <p className="mt-2 rounded-xl bg-paper px-3.5 py-2.5 text-xs leading-relaxed text-ink-secondary">
+            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
               <strong className="font-semibold text-ink">为什么推荐：</strong>
               {tool.painPoint}
             </p>
@@ -568,22 +530,22 @@ export function GuideModal({
           {/* Numbered beginner guide steps */}
           {tool.guideSteps && tool.guideSteps.length > 0 && (
             <section>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-ink">
-                  小白照做步骤（共 {tool.guideSteps.length} 步）
+                  上手步骤 · 共 {tool.guideSteps.length} 步
                 </h3>
                 <span className="text-xs text-ink-muted">
-                  预计耗时：{tool.timeEstimate}
+                  {tool.timeEstimate}
                 </span>
               </div>
-              <ol className="mt-3 space-y-3 pl-0 list-none">
+              <ol className="timeline">
                 {tool.guideSteps.map((step) => (
                   <li
                     key={step.step}
-                    className="flex gap-3.5 rounded-2xl border border-border bg-card p-4"
+                    className="flex gap-3.5"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pku-soft font-serif text-sm font-bold text-pku ring-1 ring-pku-border">
-                      {step.step}
+                    <span className="step-number">
+                      {String(step.step).padStart(2, '0')}
                     </span>
                     <div className="min-w-0 flex-1">
                       <h4 className="text-sm font-bold text-ink">
@@ -615,10 +577,10 @@ export function GuideModal({
                   return (
                     <div
                       key={pitfall.title}
-                      className={`flex items-start gap-3 rounded-xl border p-3.5 ${
+                      className={`flex items-start gap-3 rounded-lg border-l-[3px] p-3.5 ${
                         isWarning
-                          ? 'border-tier-c-border bg-tier-c-soft text-amber-950'
-                          : 'border-border bg-paper-subtle/75 text-ink'
+                          ? 'border-tier-c/65 bg-tier-c-soft text-amber-950'
+                          : 'border-border-strong bg-paper-subtle/75 text-ink'
                       }`}
                     >
                       {isWarning ? (
@@ -679,6 +641,6 @@ export function GuideModal({
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

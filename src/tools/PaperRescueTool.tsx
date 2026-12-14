@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDown,
-  ArrowLeft,
   ArrowUp,
   BookMarked,
   BookOpenCheck,
@@ -19,7 +18,6 @@ import {
   Trash2,
   Wand2,
 } from 'lucide-react';
-import type { BuiltInToolProps } from '../types';
 import { trackEvent } from '../utils/analytics';
 import {
   CITATION_STYLE_LABELS,
@@ -125,7 +123,7 @@ function parseManualAuthors(raw: string): string[] {
   return [trimmed];
 }
 
-export function PaperRescueTool({ onBack }: BuiltInToolProps) {
+export function PaperRescueTool() {
   const [activeTab, setActiveTab] = useState<PaperTabId>('citation');
 
   // ==================== TAB 1: CITATION STATE ====================
@@ -322,18 +320,8 @@ export function PaperRescueTool({ onBack }: BuiltInToolProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pku-surface rounded-2xl p-6 sm:p-7">
+      <div className="pku-surface work-heading">
         <div className="space-y-2">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition hover:text-pku"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回未名工具箱首页
-            </button>
-          )}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium pku-badge-a">
               <BookOpenCheck className="h-3.5 w-3.5" />
@@ -357,7 +345,7 @@ export function PaperRescueTool({ onBack }: BuiltInToolProps) {
         <div
           role="tablist"
           aria-label="论文急救功能切换"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+          className="mode-tabs grid grid-cols-1 gap-3 sm:grid-cols-2"
         >
           <button
             type="button"
@@ -425,7 +413,7 @@ export function PaperRescueTool({ onBack }: BuiltInToolProps) {
           {/* Input Workbench */}
           <section className="pku-surface rounded-2xl p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex rounded-xl border border-border bg-paper p-1 text-xs font-medium">
+              <div className="citation-input-modes flex max-w-full rounded-xl border border-border bg-paper p-1 text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => {
@@ -896,7 +884,7 @@ export function PaperRescueTool({ onBack }: BuiltInToolProps) {
             </div>
 
             {entries.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-border-strong bg-paper px-5 py-10 text-center">
+              <div className="work-empty">
                 <p className="text-sm font-medium text-ink-secondary">
                   参考文献列表暂时为空
                 </p>

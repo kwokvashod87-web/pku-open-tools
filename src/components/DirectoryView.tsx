@@ -9,10 +9,8 @@ import {
   Code2,
   ExternalLink,
   Lightbulb,
-  Search,
-  Star,
-  X,
 } from 'lucide-react';
+import { SearchBox } from './SearchBox';
 import { ALL_25_TOOLS, FEATURED_TOOLS } from '../data/toolsCatalog';
 import type {
   BuiltInToolId,
@@ -157,7 +155,7 @@ export function DirectoryView({
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="page-width directory py-7">
       {/* Back breadcrumb & Title */}
       <div>
         <button
@@ -172,23 +170,20 @@ export function DirectoryView({
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              全部 {ALL_25_TOOLS.length} 款实测开源工具库
+              开源工具库
             </h1>
             <p className="mt-1.5 text-sm text-ink-secondary">
-              全部仓库均于{' '}
-              <span className="font-mono font-medium text-ink">2026-12-14</span>{' '}
-              经 GitHub 实时核验（HTTP 200 · 非归档 · 零虚构项目），涵盖{' '}
-              {scopeCounts.pku} 款北大专属与 {scopeCounts.general} 款大学生通用开源神器。
+              收录 {scopeCounts.pku} 款北大专属与 {scopeCounts.general} 款学生通用工具，仓库核验于 2026-12-14。
             </p>
           </div>
-          <span className="inline-flex self-start rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-ink-secondary sm:self-auto">
+          <span className="shrink-0 text-sm font-medium text-pku">
             当前显示 {filteredTools.length} / {ALL_25_TOOLS.length} 款
           </span>
         </div>
       </div>
 
       {/* Collapsible Entrepreneurship Product Note */}
-      <div className="mt-5 overflow-hidden rounded-2xl border border-pku-border/80 bg-pku-soft/45">
+      <div className="mt-4 overflow-hidden rounded-xl bg-pku-soft/70">
         <button
           type="button"
           aria-expanded={isProductNoteOpen}
@@ -198,7 +193,7 @@ export function DirectoryView({
           <span className="flex items-center gap-2 text-sm font-bold text-pku">
             <Lightbulb className="h-4 w-4 shrink-0" />
             <span>
-              产品思考：为什么首页只放 {FEATURED_TOOLS.length} 款，而不是把 {ALL_25_TOOLS.length} 款全堆上去？
+              首页的 {FEATURED_TOOLS.length} 款工具是怎么选的？
             </span>
           </span>
           {isProductNoteOpen ? (
@@ -241,14 +236,14 @@ export function DirectoryView({
       </div>
 
       {/* Filters bar */}
-      <div className="pku-surface mt-5 rounded-2xl p-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="pku-surface directory-filters mt-4 rounded-2xl p-3">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             {/* Scope filter */}
             <div
               role="group"
               aria-label="按适用范围筛选"
-              className="inline-flex rounded-xl border border-border bg-paper p-1"
+              className="inline-flex rounded-xl bg-paper p-1"
             >
               {(
                 [
@@ -260,6 +255,7 @@ export function DirectoryView({
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={scopeFilter === opt.id}
                   onClick={() => setScopeFilter(opt.id)}
                   className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                     scopeFilter === opt.id
@@ -276,19 +272,20 @@ export function DirectoryView({
             <div
               role="group"
               aria-label="按技术分级筛选"
-              className="inline-flex flex-wrap gap-1 rounded-xl border border-border bg-paper p-1"
+              className="inline-flex flex-wrap gap-1 rounded-xl bg-paper p-1"
             >
               {(
                 [
                   { id: 'all', label: '全部分级' },
-                  { id: 'A', label: 'A类 纯前端即用' },
-                  { id: 'B', label: 'B类 需后端' },
-                  { id: 'C', label: 'C类 插件/桌面/模板' },
+                  { id: 'A', label: 'A 类 · 即用' },
+                  { id: 'B', label: 'B 类 · 需后端' },
+                  { id: 'C', label: 'C 类 · 安装与模板' },
                 ] as const
               ).map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={tierFilter === opt.id}
                   onClick={() => setTierFilter(opt.id)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
                     tierFilter === opt.id
@@ -302,31 +299,12 @@ export function DirectoryView({
             </div>
           </div>
 
-          {/* Search box */}
-          <div className="relative w-full lg:w-72">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-muted"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜索仓库名、痛点或关键词..."
-              aria-label="在 25 款工具库中搜索"
-              className="w-full rounded-xl border border-border bg-paper py-1.5 pr-8 pl-9 text-sm text-ink placeholder:text-ink-muted focus:border-pku focus:bg-card focus:outline-none"
-            />
-            {searchQuery.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="清空搜索"
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-ink-muted hover:text-ink"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
+          <SearchBox
+            value={searchQuery}
+            onChange={setSearchQuery}
+            label={`在 ${ALL_25_TOOLS.length} 款工具库中搜索`}
+            placeholder="搜索仓库名、痛点或关键词"
+          />
         </div>
 
         {isFiltered && (
@@ -345,14 +323,14 @@ export function DirectoryView({
         )}
       </div>
 
-      {/* 25-tool Directory Grid */}
+      {/* Directory grid */}
       {filteredTools.length === 0 ? (
         <div className="pku-surface mt-8 rounded-2xl p-10 text-center">
           <p className="text-sm font-semibold text-ink">
             没有找到符合当前筛选条件的开源工具
           </p>
           <p className="mt-1 text-xs text-ink-muted">
-            试试切换分级筛选，或者清空搜索词浏览全部 25 款实测项目。
+            试试切换分级筛选，或者清空搜索词浏览全部 {ALL_25_TOOLS.length} 款实测项目。
           </p>
           <button
             type="button"
@@ -375,7 +353,7 @@ export function DirectoryView({
             return (
               <article
                 key={tool.id}
-                className="pku-surface flex flex-col rounded-2xl p-5"
+                className="pku-surface flex min-w-0 flex-col rounded-2xl p-5"
               >
                 {/* Top badges row */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -415,7 +393,7 @@ export function DirectoryView({
                 </div>
 
                 {/* Title */}
-                <h2 className="mt-3 text-base font-bold text-ink">
+                <h2 className="mt-3 text-lg font-bold text-ink">
                   {tool.name}
                 </h2>
 
@@ -437,7 +415,6 @@ export function DirectoryView({
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <span className="inline-flex items-center gap-1 font-medium text-ink-secondary">
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
                     {tool.starsDisplay}
                   </span>
                   <span>提交 {tool.lastCommitDate}</span>
@@ -468,9 +445,8 @@ export function DirectoryView({
                 )}
 
                 {/* Pain point & summary */}
-                <div className="mt-3 space-y-1.5 rounded-xl border border-border/80 bg-paper px-3.5 py-2.5 text-xs leading-relaxed">
+                <div className="mt-4 space-y-1.5 border-t border-border pt-3 text-sm leading-relaxed">
                   <p className="m-0 text-ink">
-                    <strong className="font-semibold text-pku">痛点：</strong>
                     {tool.painPoint}
                   </p>
                   <p className="m-0 text-ink-secondary">{tool.summary}</p>
@@ -485,7 +461,7 @@ export function DirectoryView({
                 </p>
 
                 {/* Bottom Actions */}
-                <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                   {renderPrimaryAction(tool)}
                   <a
                     href={tool.githubUrl}

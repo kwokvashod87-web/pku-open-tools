@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
   Bell,
   CalendarDays,
@@ -158,7 +157,7 @@ function loadInitialIcsState(): PersistedIcsState {
   }
 }
 
-export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
+export function IcsGeneratorTool({ onNavigateTool }: BuiltInToolProps) {
   const initial = useMemo(() => loadInitialIcsState(), []);
   const [courses, setCourses] = useState<ScheduleCourse[]>(initial.courses);
   const [calendar, setCalendar] = useState<EditableSemesterCalendar>(initial.calendar);
@@ -521,7 +520,7 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <section className="pku-surface rounded-2xl p-5 sm:p-6">
+      <section className="pku-surface work-heading">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -531,7 +530,7 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
               </span>
             </div>
             <h1 className="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              北大校历课表转 <span className="font-mono">.ics</span> 日历生成器
+              北大校历课表转 <span className="font-mono">.ics</span>
             </h1>
             <p className="max-w-2xl text-sm text-ink-secondary">
               内置已核验的<strong>北京大学校本部（燕园）12 节作息（08:00–21:30）</strong>与{' '}
@@ -543,7 +542,7 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="work-actions flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleLoadSample}
@@ -613,18 +612,18 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 font-serif text-lg font-bold text-ink">
+              <span className="font-serif text-base sm:text-lg font-bold text-ink">
                 共生成{' '}
                 <span className="font-mono text-xl text-pku">
                   {icsResult.occurrences.length}
                 </span>{' '}
-                节具体日程，已自动跳过{' '}
+                节日程，跳过{' '}
                 <span className="font-mono text-xl text-tier-a">
                   {icsResult.skippedHolidayDates.length > 0
                     ? icsResult.skippedHolidayDates.length
                     : icsResult.configuredHolidayCount}
                 </span>{' '}
-                天节假日停课
+                天假期
               </span>
             </div>
             <p className="text-xs text-ink-secondary">
@@ -1191,7 +1190,7 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
           </div>
 
           {courses.length === 0 ? (
-            <div className="my-auto flex flex-col items-center justify-center py-10 text-center">
+            <div className="work-empty my-auto flex flex-col items-center justify-center">
               <CalendarDays className="h-9 w-9 text-ink-muted/50" />
               <p className="mt-2 text-sm font-medium text-ink">课表还是空的</p>
               <p className="mt-1 text-xs text-ink-muted">
@@ -1298,11 +1297,11 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-xs">
+          <table className="week-table w-full table-fixed border-collapse text-xs">
             <thead>
               <tr className="border-b border-border bg-paper-subtle/75 text-ink-secondary">
                 <th className="w-24 border-r border-border px-2 py-2.5 text-center font-semibold">
-                  节次 / 时间
+                  节次<span className="hidden sm:inline"> / 时间</span>
                 </th>
                 {WEEKDAY_NUMS.map((wd) => (
                   <th
@@ -1372,6 +1371,7 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
                                     key={course.id}
                                     type="button"
                                     onClick={() => startEditCourse(course)}
+                                    title={`${course.name} · ${course.startPeriod}–${course.endPeriod} 节 ${course.location || ''}`}
                                     className={`block w-full rounded-lg border p-1.5 text-left transition hover:shadow-xs ${
                                       isConf
                                         ? 'border-pku bg-pku-soft text-pku-dark'
@@ -1392,7 +1392,7 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
                                       <span className="font-mono">
                                         {course.startPeriod}–{course.endPeriod}节
                                       </span>
-                                      {spanPeriods > 1 && <span>({spanPeriods}节连)</span>}
+                                      {spanPeriods > 1 && <span className="hidden md:inline">({spanPeriods}节连)</span>}
                                       {course.parity !== 'all' && (
                                         <span className="rounded bg-white/75 px-1 font-semibold">
                                           {PARITY_LABELS[course.parity]}
@@ -1480,16 +1480,6 @@ export function IcsGeneratorTool({ onBack, onNavigateTool }: BuiltInToolProps) {
         </span>
 
         <div className="flex flex-wrap items-center gap-3">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1 font-medium text-ink-muted hover:text-ink"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回首页
-            </button>
-          )}
           {onNavigateTool && (
             <button
               type="button"

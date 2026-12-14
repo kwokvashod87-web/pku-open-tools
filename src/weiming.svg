@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" color="#555950">
+  <title>未名湖畔 · 博雅塔</title>
+  <defs>
+    <linearGradient id="mist">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".26" stop-color="white"/>
+      <stop offset=".88" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="horizon"><path fill="url(#mist)" stroke="none" d="M0 0h640v240H0z"/></mask>
+    <pattern id="tiles" width="3" height="2" patternUnits="userSpaceOnUse">
+      <path stroke-width=".45" d="M0 0h3M1 0v2"/>
+    </pattern>
+    <g id="pine" stroke-width=".8">
+      <path d="M1 0 -1 -42 -3 -52M-2 -2 0 -20 -13 -31M1 -12 7 -25 17 -32M0 -31 8 -40M0 -37 -12 -43M-7 -23 -9 -29M6 -23 5 -29"/>
+      <path fill="currentColor" stroke-width=".6" d="M-13 -49l2 -2 2 -1 -1 -1 4 -1 1 -3 4 2 3 -1 1 2 4 1 -1 1 4 2 -8 1 -5 -2 -4 2zM-24 -40l3 -2 -2 -1 6 -2 4 -2 2 2 4 -1 3 3 -6 -1 -4 3zM1 -39l6 -5 1 1 4 -3 3 3 4 1 -1 1 6 2 -10 -1 -3 1zM-27 -26l2 -2 -2 -1 8 -2 -1 -2 6 -1 1 -2 5 1 3 2 -3 1 4 2 -8 -1 -8 4zM2 -29l4 -4 2 1 6 -3 3 1 4 -2 2 3 5 1 -2 1 6 2 -10 -1 -5 1 -7 -2zM-4 -19l-10 -3 -2 1 -5 -1 -5 3 12 -1zM8 -19l7 -4 4 1 1 -1 4 1 6 3 -12 -2z"/>
+      <path d="M-25 -41l8 -4m21 4l6 -2m8 13l7 -4m-45 6l11 -5m-14 13h5m24 -7 10 -3"/>
+    </g>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 0) scale(.5)"/>
+      <use href="#pine" transform="translate(13 0) scale(-.77 .75)"/>
+      <use href="#pine" transform="translate(30 0) scale(.7 .5)"/>
+      <use href="#pine" transform="translate(53 0) scale(.94 .95)"/>
+      <use href="#pine" transform="translate(65 0) scale(.6 .69)"/>
+      <use href="#pine" transform="translate(88 0) scale(-.92 .78)"/>
+      <use href="#pine" transform="translate(98 0) scale(.7 .45)"/>
+    </g>
+    <g id="storey" stroke-width=".9">
+      <path fill="#e3dfd4" d="M-20 1h40v13h-40z"/>
+      <path fill="url(#tiles)" d="M-20 2h40v11h-40z"/>
+      <path fill="#99988c" d="M-20 1h12v12h-12z"/>
+      <path d="M-8 0v13M8 0v13m-26 -2V6m5 5V6m25 4V6m4 4V6"/>
+      <path fill="currentColor" d="M-2 12V7q2 -5 4 0v5z"/>
+      <path fill="#88877b" d="M-21 5l-6 -4 -3 -3 8 2 12 -2h20l12 2 8 -2 -3 3 -6 4 -13 -1h-16z"/>
+      <path stroke="#f9f6ea" d="M-25 1l15 -1h20l15 1"/>
+      <path d="M-28 -2v4M28 -2v4M-10 -3v4M10 -3v4M-22 3l12 -1h20l12 1"/>
+    </g>
+    <g id="tower">
+      <path fill="#d6d3c7" d="M-21 118h42l2 53h-46z"/>
+      <path fill="url(#tiles)" d="M-21 118h42l2 53h-46z"/>
+      <path fill="#aba99e" d="M-21 118h12l-1 53h-13z"/>
+      <path d="M-9 124l-1 46M9 124l1 46M-21 139h42M-21 141h42M-21 143h42"/>
+      <path fill="currentColor" d="M-2 135v-4q2 -4 4 0v4zM-4 168v-15q4 -8 8 0v15zM13 136v-5h2v5z"/>
+      <use href="#storey" transform="translate(0 115) scale(1.08)"/>
+      <use href="#storey" transform="translate(0 103) scale(1.04)"/>
+      <use href="#storey" transform="translate(0 92) scale(1.01)"/>
+      <use href="#storey" transform="translate(0 81) scale(.98)"/>
+      <use href="#storey" transform="translate(0 71) scale(.95)"/>
+      <use href="#storey" transform="translate(0 61.5) scale(.9)"/>
+      <use href="#storey" transform="translate(0 52.5) scale(.85)"/>
+      <use href="#storey" transform="translate(0 44) scale(.79)"/>
+      <use href="#storey" transform="translate(0 36.5) scale(.73)"/>
+      <use href="#storey" transform="translate(0 29.5) scale(.66)"/>
+      <use href="#storey" transform="translate(0 23.5) scale(.58)"/>
+      <use href="#storey" transform="translate(0 18.5) scale(.51)"/>
+      <use href="#storey" transform="translate(0 14) scale(.45)"/>
+      <path fill="#77776d" d="M-13 13Q-4 11 -2 7h4q2 4 11 6zM-3 6l3 -10 3 10zM0 -8V9"/>
+    </g>
+    <g id="pavilion" stroke-width="1">
+      <path fill="#c7c2b4" d="M-41 0v-21h82V0z"/>
+      <path stroke-width="2" d="M-40 0v-22M-28 0v-22M-15 0v-22M0 0v-22M15 0v-22M28 0v-22M40 0v-22"/>
+      <path d="M-45 -18h90M-42 -15h84M-42 -6h84M-44 -4h88M-48 0h96"/>
+      <path fill="#929184" d="M-53 -27Q-39 -22 -29 -38h58Q39 -22 53 -27l-8 6h-90z"/>
+      <path d="M-35 -41l4 2h62l4 -2M-46 -23h92M-28 -36l-12 12m16 -12 -9 12m13 -12 -6 12m12 -12 -4 12m10 -12 -2 12m10 -12v12m8 -12 2 12m4 -12 4 12m2 -12 6 12m-2 -12 9 12m-5 -12 12 12"/>
+    </g>
+    <g id="ripples" stroke-width=".85">
+      <path d="M0 0h40m8 0h20m-53 4h70m4 0h5m-66 3h17m6 0h24m-71 5h30m8 1h14m4 -1h50m-16 5h-26m-12 1h-21m-25 4h30m8 0h30m4 0h8m-28 5h-34m14 3h23m9 0h4"/>
+    </g>
+    <path id="bird" d="M0 0 Q6 0 9 6 Q10 1 17 -3 Q10 0 9 4 Q6 0 0 0" stroke-width=".9" fill="currentColor"/>
+  </defs>
+  <g mask="url(#horizon)">
+    <circle fill="#b54737" opacity=".73" stroke="none" cx="300" cy="83" r="32"/>
+    <path stroke="#faf9f6" opacity=".8" d="M256 99h38m-6 4h17m6 -13h33m-18 -3h12"/>
+    <g opacity=".16" stroke-width=".75">
+      <path fill="#b7b3a6" d="M0 166l67 -24 35 4 23 -6 40 8 42 -26 13 2 25 -9 30 10 12 -2 55 20 17 -8 43 9 53 -15 9 2 55 -25 28 11 20 -2 73 19v35z"/>
+      <path d="M45 137l28 -2 24 4 30 -5 25 5m21 1 39 -24 6 2 25 -7 35 9m204 0 34 -18 19 5M97 111h68m12 0h22m-66 -4h24m37 -30h50m-38 -4h19m224 -4h51m-22 4h35m-58 17h39"/>
+    </g>
+    <g opacity=".35">
+      <use href="#grove" transform="translate(30 175) scale(1 .6)"/>
+      <use href="#grove" transform="translate(111 174) scale(1 .55)"/>
+      <use href="#grove" transform="translate(195 174) scale(1 .7)"/>
+      <use href="#grove" transform="translate(241 178) scale(1 .5)"/>
+      <use href="#grove" transform="translate(283 173) scale(1.1 .9)"/>
+      <use href="#grove" transform="translate(380 175) scale(1 1.1)"/>
+      <use href="#grove" transform="translate(472 175) scale(1.4 1.25)"/>
+    </g>
+    <g opacity=".87">
+      <use href="#tower" transform="translate(369 23) scale(.92)"/>
+      <use href="#pavilion" transform="translate(226 176) scale(.98 .84)"/>
+      <use href="#pavilion" transform="translate(472 176) scale(.77 .7)"/>
+    </g>
+    <g opacity=".79">
+      <use href="#grove" transform="translate(75 178) scale(1.14 .73)"/>
+      <use href="#grove" transform="translate(269 178) scale(.83 .74)"/>
+      <use href="#grove" transform="translate(340 180) scale(1 .48)"/>
+      <use href="#grove" transform="translate(383 178) scale(.62 .95)"/>
+      <use href="#grove" transform="translate(501 180) scale(1 1.46)"/>
+      <use href="#pine" transform="translate(565 181) scale(1.8 1.9)"/>
+    </g>
+    <path fill="#949586" stroke-width=".9" d="M22 181l42 -5 38 2 14 -4 18 2 6 -2 36 -2 24 4h52l29 -5 16 1 21 -5 30 4 16 -1 36 2 11 -4 14 3h26l7 3 41 -2 14 -8 29 4 33 -10 65 1v22l-163 -1 -11 3 -49 -3 -42 1 -24 -2 -37 2 -86 -1 -22 2 -49 -2 -31 2z"/>
+    <path stroke-width=".9" d="M0 185h193m-30 -2h44m-25 4h53m-14 -4h102m-39 2h82m-19 -2h75m-12 3h28m8 -1h130m-42 3h62"/>
+    <g opacity=".41">
+      <use href="#ripples" transform="translate(71 188) scale(1.6 .42)"/>
+      <use href="#ripples" transform="translate(168 187) scale(1 .57)"/>
+      <use href="#ripples" transform="translate(240 186) scale(1.5 .4)"/>
+      <use href="#ripples" transform="translate(420 189) scale(-1.1 .72)"/>
+      <use href="#ripples" transform="translate(341 205) scale(.56 .91)"/>
+      <use href="#ripples" transform="translate(419 187) scale(1.2 .5)"/>
+      <use href="#ripples" transform="translate(499 186) scale(1.22 1.1)"/>
+      <path d="M3 203h120m-31 5h55m-31 7h130m-61 9h67m-15 -14h55m-156 18h67m208 -10h95m-63 -7h65m-27 14h62m-289 6h50"/>
+    </g>
+    <g stroke="#b54737" opacity=".5"><use href="#ripples" transform="translate(277 197) scale(.46 .87)"/></g>
+    <use href="#bird" transform="translate(155 87) rotate(8) scale(.92)"/>
+    <use href="#bird" transform="translate(181 75) rotate(-8) scale(.7)"/>
+    <use href="#bird" transform="translate(204 88) scale(.5)"/>
+    <use href="#bird" transform="translate(445 57) rotate(-11) scale(.62)"/>
+    <use href="#bird" transform="translate(469 47) scale(.47)"/>
+  </g>
+</svg>

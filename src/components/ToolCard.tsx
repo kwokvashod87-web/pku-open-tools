@@ -13,9 +13,8 @@ import {
   MonitorCheck,
   Network,
   SearchCheck,
-  ShieldCheck,
   Sparkles,
-  Star,
+  UsersRound,
   TrendingUp,
   Utensils,
   Wrench,
@@ -64,148 +63,56 @@ export function ToolIcon({
 export interface ToolCardProps {
   tool: ToolItem;
   clickCount: number;
+  guideNumber?: number;
   onOpen: (tool: ToolItem) => void;
 }
 
-export function ToolCard({ tool, clickCount, onOpen }: ToolCardProps) {
+export function ToolCard({ tool, clickCount, guideNumber, onOpen }: ToolCardProps) {
   const isBuiltIn = tool.mode === 'builtin';
-
-  const iconContainerClass = isBuiltIn
-    ? 'bg-tier-a-soft text-tier-a border-tier-a-border'
-    : 'bg-tier-c-soft text-tier-c border-tier-c-border';
-
-  const tierPillClass = isBuiltIn
-    ? 'pku-badge-a'
-    : tool.tier === 'B'
-      ? 'pku-badge-b'
-      : 'pku-badge-c';
-
-  const tierShortText = isBuiltIn
-    ? 'A类 · 网页即点即用'
-    : tool.tier === 'B'
-      ? '外链直达 · 免后端'
-      : 'C类 · 小白避坑通道';
+  const coCreated = tool.id === 'yanyuan-shilu' || tool.id === 'pku-baoyan';
+  const action = isBuiltIn ? '立即打开使用' : '查看小白避坑指南';
+  const scope = tool.scope === 'pku' ? '北大专属' : '学生通用';
 
   return (
-    <article
-      onClick={() => onOpen(tool)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onOpen(tool);
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`${tool.name} — ${isBuiltIn ? '立即打开使用' : '查看小白避坑指南'}`}
-      className="group pku-surface pku-surface-hover flex h-full cursor-pointer flex-col rounded-2xl p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-pku focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-    >
-      {/* Card Header: Icon + Tags + Live click count */}
-      <div className="flex items-start justify-between gap-3">
-        <div
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${iconContainerClass}`}
+    <article className={isBuiltIn ? 'tool-card' : 'tool-card guide-card'}>
+      <div className="card-top">
+        <span className="tool-symbol">
+          {isBuiltIn ? <ToolIcon name={tool.iconName} /> : (
+            <><BookOpen size={16} />指南 {String(guideNumber).padStart(2, '0')}</>
+          )}
+        </span>
+        {clickCount > 0 && (
+          <span className="open-count" title="本机打开次数"><TrendingUp size={13} />{clickCount}</span>
+        )}
+        {coCreated ? (
+          <span className="collab"><UsersRound size={13} />同学共创</span>
+        ) : (
+          <span className={tool.scope === 'pku' ? 'text-pku' : 'text-ink-muted'}>
+            {tool.hasConfigGenerator ? '附配置生成器' : tool.isDemandProbe ? '需求测温中' : scope}
+          </span>
+        )}
+      </div>
+      <h3>
+        <button
+          type="button"
+          aria-label={`${tool.name} — ${action}`}
+          aria-describedby={`summary-${tool.id}`}
+          onClick={() => onOpen(tool)}
+          title={tool.painPoint}
         >
-          <ToolIcon name={tool.iconName} className="h-5 w-5" />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
-          {clickCount > 0 && (
-            <span
-              title="本机记录的打开次数"
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-paper px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
-            >
-              <TrendingUp className="h-3 w-3 text-pku" />
-              {clickCount} 次
-            </span>
-          )}
-          <span
-            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-              tool.scope === 'pku'
-                ? 'border border-pku-border bg-pku-soft text-pku'
-                : 'border border-border bg-paper-subtle text-ink-secondary'
-            }`}
-          >
-            {tool.scope === 'pku' ? '北大专属' : '大学生通用'}
-          </span>
-          <span
-            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${tierPillClass}`}
-          >
-            {tierShortText}
-          </span>
-        </div>
-      </div>
-
-      {/* Tool title & tagline */}
-      <div className="mt-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[17px] leading-snug font-bold text-ink transition-colors group-hover:text-pku">
-            {tool.name}
-          </h3>
-          {tool.hasConfigGenerator && (
-            <span className="rounded-md border border-pku-border bg-pku-soft px-1.5 py-0.5 text-[11px] font-semibold text-pku">
-              附零代码生成器
-            </span>
-          )}
-          {tool.isDemandProbe && (
-            <span className="rounded-md border border-tier-b-border bg-tier-b-soft px-1.5 py-0.5 text-[11px] font-semibold text-tier-b">
-              v2 测需中
-            </span>
-          )}
-        </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-          {tool.tagline}
-        </p>
-      </div>
-
-      {/* Plain-language pain point callout */}
-      <div className="mt-3.5 rounded-xl border border-border/80 bg-paper px-3.5 py-2.5">
-        <span className="text-[11px] font-semibold tracking-wide text-ink-muted">
-          解决痛点
+          {tool.name}
+        </button>
+      </h3>
+      <p id={`summary-${tool.id}`}>{tool.tagline}</p>
+      <div className="card-meta">
+        <span title={`${tool.timeEstimate} · ${tool.privacyNote}`}>
+          <Clock />{isBuiltIn && !coCreated ? tool.timeEstimate.split(' · ')[0] : tool.timeEstimate}
         </span>
-        <p className="mt-0.5 line-clamp-3 text-xs leading-relaxed text-ink-secondary">
-          {tool.painPoint}
-        </p>
-      </div>
-
-      {/* Compact provenance & privacy strip */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-ink-muted">
-        <span className="inline-flex items-center gap-1">
-          <Clock className="h-3.5 w-3.5 text-ink-muted/80" />
-          {tool.timeEstimate}
+        {!coCreated && <span title={tool.repoFullName}>{tool.starsDisplay}</span>}
+        <span className="card-go">
+          {!isBuiltIn && (tool.tier === 'B' ? '直达指南' : '阅读指南')}
+          <ArrowRight />
         </span>
-        <span className="inline-flex items-center gap-1">
-          <ShieldCheck
-            className={`h-3.5 w-3.5 ${
-              tool.requiresPkuLogin ? 'text-tier-c' : 'text-tier-a'
-            }`}
-          />
-          {tool.requiresPkuLogin ? '仅在你本机登录' : '零登录 · 本地处理'}
-        </span>
-        <span className="inline-flex items-center gap-1 font-medium text-ink-secondary">
-          <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-          {tool.starsDisplay}
-        </span>
-      </div>
-
-      {/* Unambiguous bottom CTA */}
-      <div className="mt-auto pt-4">
-        <div
-          className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-            isBuiltIn
-              ? 'bg-pku text-white group-hover:bg-pku-hover'
-              : 'border border-tier-c-border bg-tier-c-soft text-tier-c group-hover:bg-amber-100/80'
-          }`}
-        >
-          <span className="inline-flex items-center gap-1.5">
-            {!isBuiltIn && <BookOpen className="h-4 w-4" />}
-            {isBuiltIn
-              ? '立即打开使用'
-              : tool.hasConfigGenerator
-                ? '查看避坑指南与生成器'
-                : '查看小白避坑指南'}
-          </span>
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </div>
       </div>
     </article>
   );

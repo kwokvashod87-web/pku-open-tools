@@ -14,13 +14,13 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className="mt-16 border-t border-border bg-card/70">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div className="page-width py-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xl">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-lg bg-pku font-serif text-sm font-bold text-paper"
+                className="seal"
               >
                 未
               </span>
@@ -29,12 +29,12 @@ export function Footer({
               </span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary">
-              为北大非 CS 同学打通 GitHub 开源校园工具的「最后一公里」：7 款高频工具网页即点即用（含同学共创项目），6 款口碑脚本/桌面软件提供小白中文避坑引导，完整收录 {ALL_25_TOOLS.length} 款实测核验开源项目。
+              为北大同学整理的开源工具集，收录 {ALL_25_TOOLS.length} 款项目。首页精选 {FEATURED_TOOLS.length} 款，包含同学共创项目与中文上手指南。
             </p>
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-tier-a-border bg-tier-a-soft px-2.5 py-1 text-[11px] font-medium text-tier-a">
+            <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-tier-a">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
               <span>
-                全站纯静态零后端 · 不索取任何 IAAA 账号密码 · 所有 GitHub 仓库于 2026-12-14 实测核验
+                无需提交 IAAA 账号密码 · 仓库核验于 2026-12-14
               </span>
             </div>
           </div>

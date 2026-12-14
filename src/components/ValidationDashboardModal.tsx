@@ -1,3 +1,4 @@
+import { Modal } from './Modal';
 import { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
@@ -72,23 +73,6 @@ export function ValidationDashboardModal({
     return unsub;
   }, [isOpen]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
   const summary = useMemo(
     () => getValidationSummary(analyticsState),
     [analyticsState],
@@ -143,62 +127,43 @@ export function ValidationDashboardModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-3 backdrop-blur-xs sm:p-5"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="validation-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
-      }}
-    >
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-paper shadow-2xl">
+    <Modal titleId="validation-modal-title" closeLabel="关闭验证看板" onClose={onClose}>
+      <div className="modal-sheet validation-sheet">
         {/* Modal Header */}
-        <div className="border-b border-border bg-card px-5 py-4 sm:px-6">
+        <div className="modal-head">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-pku-border bg-pku-soft px-2.5 py-0.5 text-[11px] font-semibold text-pku">
                   <BarChart3 className="h-3.5 w-3.5" />
-                  《创业思维》课程验证看板
+                  创业验证看板
                 </span>
                 {summary.isSeededDemo ? (
                   <span className="inline-flex items-center gap-1 rounded-full border border-tier-c-border bg-tier-c-soft px-2.5 py-0.5 text-[11px] font-semibold text-tier-c">
                     <Sparkles className="h-3 w-3" />
-                    当前包含课堂演示模拟样本
+                    含课堂演示样本
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full border border-tier-a-border bg-tier-a-soft px-2.5 py-0.5 text-[11px] font-semibold text-tier-a">
                     <Database className="h-3 w-3" />
-                    当前为本机真实交互数据
+                    本机真实数据
                   </span>
                 )}
               </div>
               <h2
                 id="validation-modal-title"
-                className="mt-1.5 font-serif text-lg font-bold text-ink sm:text-xl"
+                className="mt-1.5 font-serif text-xl font-bold text-ink sm:text-2xl"
               >
-                未名工具箱 · MVP 验证指标与课程画布
+                验证指标与 MVP 画布
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                全部事件实时记录于当前浏览器 localStorage，零服务器隐私负担，支持一键导出用于课程汇报与两轮迭代分析。
+                数据保存在当前浏览器，支持导出 CSV 与 JSON。
               </p>
             </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="关闭验证看板"
-              className="rounded-xl border border-border bg-paper p-2 text-ink-muted transition-colors hover:border-border-strong hover:bg-paper-subtle hover:text-ink"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
           {/* Tabs + Action toolbar */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-border/70 pt-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="dash-actions">
             {/* Switch tabs */}
             <div
               role="tablist"
@@ -231,7 +196,7 @@ export function ValidationDashboardModal({
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
-                《创业思维》MVP 验证画布
+                MVP 验证画布
               </button>
             </div>
 
@@ -243,7 +208,7 @@ export function ValidationDashboardModal({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-pku-border bg-pku-soft px-3 py-1.5 text-xs font-semibold text-pku transition-colors hover:bg-pku hover:text-white"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                注入模拟验证数据（课堂演示用）
+                注入模拟验证数据
               </button>
               <button
                 type="button"
@@ -251,7 +216,7 @@ export function ValidationDashboardModal({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-border-strong hover:bg-paper-subtle"
               >
                 <Download className="h-3.5 w-3.5 text-tier-a" />
-                导出 CSV 数据表
+                导出 CSV
               </button>
               <button
                 type="button"
@@ -315,7 +280,7 @@ export function ValidationDashboardModal({
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="modal-scroll">
           {activeTab === 'metrics' ? (
             <div className="space-y-6">
               {/* Top KPI Strip */}
@@ -640,15 +605,15 @@ export function ValidationDashboardModal({
                   <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-secondary">
                     <p className="m-0">
                       <span className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold pku-badge-a">
-                        A类 · 5款内置
+                        A 类 · 5 款内置与 2 款共创
                       </span>
-                      纯前端算法 / WASM（绩点、校历 ICS、PDF 4 合 1、论文急救台、大纲导图），零后端零账密，GitHub Pages 秒开。
+                      绩点、校历 ICS、PDF、论文急救台与大纲导图可在浏览器中使用，另有《燕园食录》和燕园保研信息索引两款共创工具。
                     </p>
                     <p className="m-0">
                       <span className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold pku-badge-c">
-                        C类 · 5款引导
+                        C 类与外链 · 6 款指南
                       </span>
-                      强依赖本机教学网/选课网登录态的口碑工具（PKU-Art、PKU-Get、DeskCal、PKUElectiveHelper 等），不代管账密，专注中文降门槛。
+                      为 PKU-Art、PKU-Get、DeskCal、PKUElectiveHelper 等提供中文上手步骤和链接。
                     </p>
                     <p className="m-0">
                       <span className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold pku-badge-b">
@@ -679,6 +644,6 @@ export function ValidationDashboardModal({
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
