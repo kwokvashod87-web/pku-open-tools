@@ -254,9 +254,6 @@ export function FakeDoorSection({
               还有什么想用的工具？
             </h3>
           </div>
-          <span className="rounded-full bg-paper-subtle px-2.5 py-0.5 text-xs font-medium text-ink-secondary">
-            已收录 {analyticsState.painPoints.length} 条同学反馈
-          </span>
         </div>
         <p className="mt-1 text-xs text-ink-secondary">
           写下你在学习或校园生活中遇到的问题，提交后可在本机验证看板查看。
