@@ -424,7 +424,7 @@ export function ValidationDashboardModal({
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
                       <Flame className="h-4 w-4 text-pku" />
-                      v2 伪门需求投票排行
+                      后续版本伪门需求投票排行
                     </h3>
                     <span className="text-[11px] text-ink-muted">
                       共 {summary.totalFakeDoorVotes} 票
@@ -492,7 +492,7 @@ export function ValidationDashboardModal({
                           </strong>
                           」（{leadingFakeDoor.votes} 票，占比{' '}
                           {(leadingFakeDoor.share * 100).toFixed(1)}
-                          %），可作为 v2 阶段首个优先立项的增量功能。
+                          %），可作为后续阶段首个优先立项的增量功能。
                         </>
                       ) : (
                         <>
@@ -556,7 +556,7 @@ export function ValidationDashboardModal({
                 <div className="flex items-center gap-2 font-bold text-pku">
                   <BookOpen className="h-4 w-4" />
                   <span>
-                    产品定位：未名工具箱（PKU OpenBox）—— 解决 GitHub 校园开源工具「有好项目、非 CS 同学用不起来」的最后一公里
+                    产品定位：未名工具箱（PKU OpenBox · v2）—— 解决 GitHub 校园开源工具「有好项目、非 CS 同学用不起来」的最后一公里
                   </span>
                 </div>
               </div>
@@ -593,49 +593,53 @@ export function ValidationDashboardModal({
                     </li>
                     <li>
                       <strong className="text-ink">假设 H3（需求排序）：</strong>
-                      通过 4 个伪门需求卡片与开放痛点表单，可低成本识别 v2 最值得投入服务器算力的单一功能。
+                      通过 4 个伪门需求卡片与开放痛点表单，可低成本识别后续迭代中最值得投入服务器算力的单一功能。
                     </li>
                   </ul>
                 </div>
 
                 <div className="pku-surface rounded-2xl p-5">
                   <h3 className="text-sm font-bold text-ink">
-                    3. A / B / C 三层技术选品纪律（3 天零后端 MVP）
+                    3. v2 架构与选品纪律（13 款首页精选 / 27 款完整实测开源库）
                   </h3>
                   <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-secondary">
                     <p className="m-0">
                       <span className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold pku-badge-a">
-                        A 类 · 5 款内置与 2 款共创
+                        A 类 · 5 款本地内置 + 2 款同学共创即用
                       </span>
-                      绩点、校历 ICS、PDF、论文急救台与大纲导图可在浏览器中使用，另有《燕园食录》和燕园保研信息索引两款共创工具。
+                      绩点模拟、校历 ICS、本地 PDF 轻处理、论文急救台与大纲导图纯浏览器本地运行；并纳入《燕园食录》与《燕园保研信息索引》两款同学共创工具，共 7 款打开即用。
                     </p>
                     <p className="m-0">
                       <span className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold pku-badge-c">
-                        C 类与外链 · 6 款指南
+                        C 类与外链 · 6 款小白指南
                       </span>
-                      为 PKU-Art、PKU-Get、DeskCal、PKUElectiveHelper 等提供中文上手步骤和链接。
+                      为 PKU-Art、PKU-Get、DeskCal、PKUElectiveHelper 等提供中文避坑步骤与实测直链；针对 4 款脚本/桌面端工具增补「建议电脑端操作 + 一键复制发电脑」提示。
                     </p>
                     <p className="m-0">
                       <span className="mr-1.5 inline-block rounded px-1.5 py-0.5 font-semibold pku-badge-b">
-                        B类 · 0自建后端
+                        B 类与完整目录 · 27 款实测开源库 / 0 自建后端
                       </span>
-                      拼好课与 PDFMathTranslate 直连已有稳定在线站；Stirling-PDF 等重运维方向暂不建服，挂伪门投票先验真需。
+                      拼好课与 PDFMathTranslate 直连已有稳定在线站，完整开源库共收录 27 款实测核验项目；Stirling-PDF 等重运维方向暂不建服，先挂 4 项伪门投票检验真实需求。
                     </p>
                   </div>
                 </div>
 
                 <div className="pku-surface rounded-2xl p-5">
                   <h3 className="text-sm font-bold text-ink">
-                    4. 两轮校园用户验证与迭代闭环
+                    4. 校园用户验证与第二轮 → v2 迭代闭环
                   </h3>
                   <ul className="mt-2.5 space-y-2 pl-4 text-xs leading-relaxed text-ink-secondary">
                     <li>
-                      <strong className="text-ink">第一轮（可用性走查 · 15–20 人）：</strong>
-                      邀请不同院系非 CS 同学试用 5 款内置工具与 PKU-Art / PKUElectiveHelper 指南，排查卡点与表述歧义，迭代文案与默认示例。
+                      <strong className="text-ink">第一轮（v1 可用性走查）：</strong>
+                      邀请不同院系非 CS 同学试用浏览器即用工具与 PKU-Art / PKUElectiveHelper 指南，排查卡点与表述歧义，打磨默认示例与避坑说明。
                     </li>
                     <li>
-                      <strong className="text-ink">第二轮（场景化分发 · 期末/选课周）：</strong>
-                      在班级群/院系社群定向投放，汇总各卡打开率、完成率、外链点击率与 4 项伪门投票，导出 CSV 作为《创业思维》课程结项汇报依据并确定 v2 研发优先级。
+                      <strong className="text-ink">第二轮 → v2 反馈驱动迭代（已上线）：</strong>
+                      响应微信群手机端实测反馈（同学指出手机看油猴脚本需回宿舍用电脑配置不太方便），v2 纳入同学共创《燕园食录》《燕园保研信息索引》（首页扩展至 13 款精选、目录扩展至 27 款完整实测开源库）、升级「燕园书桌」移动端响应式排版，并为 4 款脚本/桌面工具增补「建议电脑端操作 + 一键复制发电脑」提示。
+                    </li>
+                    <li>
+                      <strong className="text-ink">持续埋点与复盘：</strong>
+                      汇总本机工具打开/完成、外链直达、4 项伪门投票与同学痛点，支持一键导出 CSV / JSON 辅助课程结项复盘。
                     </li>
                   </ul>
                 </div>

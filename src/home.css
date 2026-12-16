@@ -264,6 +264,7 @@
 }
 .card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
@@ -281,7 +282,7 @@
   transition: transform .28s var(--ease);
   svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 1.5px #51381219); }
 }
-.scope, .collab {
+.scope, .collab, .desktop-hint {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -292,8 +293,15 @@
   font-size: 11.5px;
   line-height: 1.5;
   letter-spacing: .03em;
+  white-space: nowrap;
 }
 .campus { color: var(--color-pku); background: #faf0ed; }
+.desktop-hint {
+  color: var(--color-tier-b);
+  background: var(--color-tier-b-soft);
+  border: 1px solid var(--color-tier-b-border);
+  font-weight: 500;
+}
 .collab {
   color: #885721;
   background: #fff8e9;

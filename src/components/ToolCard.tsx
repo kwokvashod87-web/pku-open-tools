@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Highlighter,
   Languages,
+  Monitor,
   MonitorCheck,
   Network,
   SearchCheck,
@@ -84,6 +85,12 @@ export function ToolCard({ tool, clickCount, guideNumber, onOpen }: ToolCardProp
         </span>
         {clickCount > 0 && (
           <span className="open-count" title="本机打开次数"><TrendingUp size={13} />{clickCount}</span>
+        )}
+        {!isBuiltIn && tool.desktopRecommended && (
+          <span className="desktop-hint" title={tool.desktopTip ?? '建议在电脑端操作'}>
+            <Monitor size={12} aria-hidden="true" />
+            建议电脑端
+          </span>
         )}
         {coCreated ? (
           <span className="collab"><UsersRound size={13} />同学共创</span>

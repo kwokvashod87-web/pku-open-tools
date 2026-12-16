@@ -113,6 +113,8 @@ export interface ToolItem {
   pitfalls?: PitfallWarning[];
   hasConfigGenerator?: boolean;
   isDemandProbe?: boolean;
+  desktopRecommended?: boolean;
+  desktopTip?: string;
 }
 
 export interface DirectoryToolItem {

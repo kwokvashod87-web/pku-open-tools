@@ -12,6 +12,7 @@ import {
   ExternalLink,
   FileCode2,
   Info,
+  Monitor,
   Plus,
   RotateCcw,
   ShieldCheck,
@@ -367,6 +368,93 @@ function ElectiveConfigGenerator() {
   );
 }
 
+function DesktopHelperBanner({ tool }: { tool: ToolItem }) {
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>(
+    'idle',
+  );
+
+  const shareUrl = 'https://kwokvashod87-web.github.io/pku-open-tools/';
+  const shareMessage = `未名工具箱 · ${tool.name}（请用电脑浏览器打开）：${shareUrl}`;
+
+  const handleCopyDesktopLink = async () => {
+    const ok = await copyTextSafe(shareMessage);
+    trackEvent('external_click', tool.id, '复制链接发到电脑打开', {
+      url: shareUrl,
+      kind: 'copy-to-desktop',
+    });
+    setCopyState(ok ? 'copied' : 'fallback');
+  };
+
+  return (
+    <section
+      aria-label="电脑端操作提示"
+      className="rounded-2xl border border-tier-c-border bg-tier-c-soft/80 p-4"
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-tier-c-border bg-card text-tier-c shadow-2xs">
+            <Monitor className="h-4 w-4" />
+          </div>
+          <div className="min-w-0">
+            <p className="m-0 text-sm font-bold text-amber-950">
+              电脑端操作提示（根据第二轮同学反馈新增）
+            </p>
+            <p className="mt-1 m-0 text-xs leading-relaxed text-ink-secondary">
+              {tool.desktopTip}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            void handleCopyDesktopLink();
+          }}
+          className={`inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+            copyState === 'copied'
+              ? 'border-tier-a bg-tier-a text-white'
+              : 'border-tier-c/35 bg-card text-tier-c shadow-2xs hover:border-tier-c hover:bg-tier-c hover:text-white'
+          }`}
+        >
+          {copyState === 'copied' ? (
+            <>
+              <Check className="h-3.5 w-3.5" />
+              已复制发电脑链接
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" />
+              复制链接发到电脑打开
+            </>
+          )}
+        </button>
+      </div>
+
+      {copyState === 'copied' && (
+        <div
+          role="status"
+          className="mt-3 flex items-start gap-2 rounded-xl border border-tier-a-border bg-tier-a-soft px-3.5 py-2 text-xs font-medium text-tier-a"
+        >
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            已复制！粘贴发给微信「文件传输助手」，回宿舍用电脑浏览器打开即可。
+          </span>
+        </div>
+      )}
+      {copyState === 'fallback' && (
+        <div
+          role="status"
+          className="mt-3 flex items-start gap-2 rounded-xl border border-tier-c-border bg-card px-3.5 py-2 text-xs text-ink-secondary"
+        >
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-tier-c" />
+          <span>
+            浏览器限制了自动复制，请手动复制网址发给电脑：{shareUrl}
+          </span>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function GuideModal({
   tool,
   onClose,
@@ -471,6 +559,11 @@ export function GuideModal({
               <span>{tool.privacyNote}</span>
             </div>
           </div>
+
+          {/* Desktop-recommended helper banner (added in v2 from Round 2 mobile feedback) */}
+          {tool.desktopRecommended && tool.desktopTip && (
+            <DesktopHelperBanner key={tool.id} tool={tool} />
+          )}
 
           {/* Verified direct action links */}
           <section>

@@ -386,6 +386,9 @@ export const FEATURED_TOOLS: readonly ToolItem[] = [
     badge: '404★ 口碑榜首',
     timeEstimate: '照做 5 步 · 约 3 分钟',
     requiresPkuLogin: true,
+    desktopRecommended: true,
+    desktopTip:
+      '油猴脚本需在电脑端 Chrome / Edge 浏览器安装使用，手机端仅建议先收藏或发到电脑再配置。',
     privacyNote: '油猴脚本仅在你自己的浏览器内运行，利用已有教学网登录态工作，不经过任何第三方服务器。',
     platforms: ['web'],
     repoFullName: 'zhuozhiyongde/PKU-Art',
@@ -484,6 +487,9 @@ export const FEATURED_TOOLS: readonly ToolItem[] = [
     badge: 'Win/Mac 图形版',
     timeEstimate: '下载即用 · 约 2 分钟',
     requiresPkuLogin: true,
+    desktopRecommended: true,
+    desktopTip:
+      '未名拾课为 Windows / macOS 桌面客户端软件，请回到电脑端下载安装。',
     privacyNote: '软件运行在你自己电脑上，仅在你本机登录北大教学网下载课件，不经任何中转服务器。',
     platforms: ['windows', 'macos'],
     repoFullName: 'robin0505/PKU-Get',
@@ -564,6 +570,9 @@ export const FEATURED_TOOLS: readonly ToolItem[] = [
     badge: '2026-12 当日活跃',
     timeEstimate: '免管理员安装 · 2 分钟',
     requiresPkuLogin: true,
+    desktopRecommended: true,
+    desktopTip:
+      'DeskCal 为 Windows 10/11 桌面常驻组件，请回到 Windows 电脑端下载安装。',
     privacyNote: '桌面程序直接从本机对接北大官方 ISOP 平台读取你自己的课表与考试安排。',
     platforms: ['windows'],
     repoFullName: 'HANSEIDON/DeskCal',
@@ -717,6 +726,9 @@ export const FEATURED_TOOLS: readonly ToolItem[] = [
     badge: '内置配置生成器',
     timeEstimate: '填表复制 · 约 3 分钟',
     requiresPkuLogin: true,
+    desktopRecommended: true,
+    desktopTip:
+      '补退选高亮脚本需在电脑端 Chrome / Edge 浏览器配合篡改猴使用；手机端可先用下方生成器配好课程代码，或复制链接发到电脑打开。',
     privacyNote: '纯浏览器前端高亮过滤脚本，不自动刷课，只在你打开的选课网页面做视觉高亮。',
     platforms: ['web'],
     repoFullName: 'goudanZ1/PKUElectiveHelper',
